@@ -1,0 +1,39 @@
+## uncapped (from 3 s)
+crazy-taxi   base     r1 speed  155.8% rendered  93.42/s emu  79% render  97%  8.45 ms draws   556
+crazy-taxi   base     r2 speed  152.4% rendered  91.35/s emu  77% render  97%  8.77 ms draws   556
+crazy-taxi   base     r3 speed  152.5% rendered  91.45/s emu  77% render  96%  8.70 ms draws   556
+crazy-taxi   new      r1 speed  155.3% rendered  93.11/s emu  72% render  96%  8.53 ms draws   556
+crazy-taxi   new      r2 speed  155.0% rendered  92.93/s emu  72% render  97%  8.61 ms draws   556
+crazy-taxi   new      r3 speed  153.8% rendered  92.21/s emu  71% render  97%  8.71 ms draws   556
+sa2          base     r1 speed  191.6% rendered 114.82/s emu  98% render  83%  6.21 ms draws   415
+sa2          base     r2 speed  189.1% rendered 113.39/s emu  96% render  85%  6.28 ms draws   415
+sa2          base     r3 speed  189.8% rendered 113.77/s emu  97% render  85%  6.29 ms draws   415
+sa2          new      r1 speed  202.8% rendered 121.56/s emu  97% render  89%  5.81 ms draws   415
+sa2          new      r2 speed  204.2% rendered 122.39/s emu  96% render  91%  5.74 ms draws   415
+sa2          new      r3 speed  199.7% rendered 119.70/s emu  97% render  88%  5.90 ms draws   415
+## sr2-throttle (from 2 s)
+sr2          base     r1 speed   98.8% rendered  59.18/s emu  78% render  26%  2.74 ms draws    72
+sr2          base     r2 speed   98.8% rendered  59.21/s emu  77% render  26%  2.72 ms draws    73
+sr2          base     r3 speed   98.8% rendered  59.20/s emu  77% render  27%  2.72 ms draws    72
+sr2          new      r1 speed   99.7% rendered  59.69/s emu  53% render  29%  2.55 ms draws    72
+sr2          new      r2 speed   99.7% rendered  59.70/s emu  53% render  29%  2.52 ms draws    72
+sr2          new      r3 speed   99.6% rendered  59.66/s emu  54% render  28%  2.54 ms draws    72
+## sr2-uncapped (from 2 s)
+sr2          base     r1 speed  128.9% rendered  77.27/s emu  99% render  34%  3.21 ms draws    97
+sr2          base     r2 speed  124.4% rendered  74.59/s emu  99% render  33%  3.21 ms draws    97
+sr2          new      r1 speed  175.3% rendered  94.99/s emu  99% render  42%  3.22 ms draws    92
+sr2          new      r2 speed  177.8% rendered  95.17/s emu  99% render  42%  3.27 ms draws    92
+## armada-fly (from 2 s)
+armada       base     r1 speed  100.0% rendered  54.30/s emu  86% render  19%  1.74 ms draws    27
+armada       base     r2 speed  100.3% rendered  52.59/s emu  89% render  19%  1.74 ms draws    27
+armada       new      r1 speed  100.3% rendered  54.56/s emu  63% render  20%  1.65 ms draws    26
+armada       new      r2 speed  100.3% rendered  54.20/s emu  59% render  20%  1.65 ms draws    27
+## armada-uncapped (from 2 s)
+armada       base     r1 speed  127.9% rendered  47.47/s emu 100% render  20%  3.90 ms draws    33
+armada       base     r2 speed  124.1% rendered  45.75/s emu  98% render  19%  3.89 ms draws    33
+armada       new      r1 speed  170.1% rendered  63.09/s emu  98% render  27%  4.08 ms draws    33
+armada       new      r2 speed  172.2% rendered  63.56/s emu 100% render  27%  4.10 ms draws    32
+## opts-off (from 2 s)
+armada       new      r1 speed  152.4% rendered  56.81/s emu  99% render  25%  3.96 ms draws    33
+sa2          new      r1 speed  161.3% rendered  96.68/s emu  98% render  70%  6.67 ms draws   415
+sr2          new      r1 speed  167.0% rendered  80.03/s emu  99% render  36%  3.00 ms draws    88
