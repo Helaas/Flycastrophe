@@ -1,0 +1,6 @@
+Power Stone (USA) alive=9754 exit=gone errors=0
+Daytona USA 2001 (Europe) (En,Fr,De,Es) alive=9862 exit=gone errors=0
+Sega Rally 2 (USA) alive=9998 exit=gone errors=0
+Headhunter (Europe) (EnFrDeEs) (Disc 1) alive=10148 exit=gone errors=0
+Dead or Alive 2 (USA) alive=10265 exit=gone errors=0
+NFL 2K2 (USA) alive=10423 exit=gone errors=0

@@ -1,0 +1,4 @@
+build-core: DEVELOPMENT build of /Volumes/Storage/UMRK/.worktrees/flycastrophe-rel040 at 32f65186
+build-core: building in ghcr.io/utility-muffin-research-kitchen/mlp1-toolchain@sha256:66aac16fb8b07e663c9b4d66970f272df195a6eba98dfad8286eabbaa617faf9
+build-core: NEEDED is 'libc.so.6 libgcc_s.so.1 libm.so.6 libstdc++.so.6', lock expects 'ld-linux-aarch64.so.1 libc.so.6 libgcc_s.so.1 libm.so.6 libstdc++.so.6'
+FLYCASTROPHE_SRC=/Volumes/Storage/UMRK/.worktrees/flycastrophe-rel040 = PGO=   1.01s user 0.92s system 3% cpu 55.819 total

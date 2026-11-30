@@ -1,0 +1,8 @@
+sa2-030-writes exit=gone errors=0 blocks 284565 bytes
+sa2-040-reads exit=gone errors=0 blocks 353254 bytes (nothing compiled ahead: 0.3.0's list is not used, and replaced)
+sa2-040-again exit=gone errors=0 7628 blocks compiled ahead in 385 ms
+sa2-030-back exit=gone errors=0 blocks 284565 bytes
+armada-030-writes exit=gone errors=0 no block list (MMU)
+armada-040-reads exit=gone errors=0 blocks 249839 bytes
+armada-040-again exit=gone errors=0 5057 blocks compiled ahead in 277 ms
+armada-030-back exit=gone errors=0 block list unchanged
