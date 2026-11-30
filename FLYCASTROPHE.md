@@ -15,7 +15,7 @@ what it left out, and why. What Flycastrophe is, how fast it is and how to build
 
 ## Ledger
 
-Deadcast reviewed through **`a7f9a6b`** (2026-11-10).
+Deadcast reviewed through **`18788b0`** (2026-11-24).
 
 Status: **ported** (taken as is), **adapted** (taken with Flycastrophe glue), **pending** (not yet
 done), **skipped** (will not be taken, with the reason).
@@ -44,6 +44,7 @@ done), **skipped** (will not be taken, with the reason).
 | 18 | Per-polygon setup trimmed in the GLES renderer | none (Flycastrophe's) | none | done: no GL call changes. The GL state cache finds a texture's parameters once per bind, not once per parameter; the polygon loop prefetches the next polygon and its texture record; `GetProgram` remembers its last result. About 0.4 ms off a render where the renderer is the limit: SA2's City Escape 13.03 to 12.62 ms, uncapped Crazy Taxi 8.96 to 8.58 ms; frames identical in 28 scenes (`flycastrophe/evidence/phase3/20261111-poly-setup-trim/`) |
 | 19 | Translucent polygons that share no pixel pass each other | none (Flycastrophe's, #32) | `reicast_fcr_translucent_regroup` (on since 2026-11-30, off in 0.3.0) | done: on the parse thread, before the translucent index, a polygon joins an earlier one drawn the same way when its screen box is apart from every polygon it passes, so the index merges them; each pixel keeps its polygons in order. Per-Strip sorting and presorted lists, primitive restart only. NFL 2K2's saved play 95% to 107% speed (789 to 555 draws), uncapped Crazy Taxi +4%; frames identical over 28 scenes (`flycastrophe/evidence/phase3/20261119-translucent-regroup/`) |
 | 20 | Code cache 32 MB | none (Flycastrophe's) | none | done: the 10 MB cache never reuses the space of dropped blocks, and SA2 booted from the BIOS filled it in 326 s of attract stages (6.7 MB live, 3.5 MB dropped); emptying it mid-stage recompiled 7,119 blocks in 0.9 s, 20% speed that second. With 32 MB the same run has no reset. The cache sits in `.text`: the core is 23 MB larger on the card, 24 KB larger gzipped. Each reset is now logged with its reason (`flycastrophe/evidence/phase3/20261119-sa2-code-cache/`) |
+| 21 | Dynarec for Windows CE games, pinned cycle counter | `d3fe0ee2`, `cb708ea1` | none (Deadcast has no switch) | ported, without Deadcast's scripted test input: under the MMU the registers pinned, store queue flushes and timer reads inline, a larger dispatch cache and the block list on disk; for every game the cycle counter in w7 and block exits before their out-of-line code. Sega Rally 2's race 127% to 177% uncapped, Armada 126% to 171% (capped, the SH4 thread 77% to 53% and 88% to 61%), SA2 +6%, Crazy Taxi unchanged (renderer); frames identical in 25 games (`flycastrophe/evidence/phase3/20261129-deadcast-1.2.8/`) |
 
 Since `82b57f2571`: `52cfec5` (Threaded Audio on by default) ported with row 03; `9ffccd7c7f`
 (frame skip always at its most) taken as row 11's default, with the option kept; `b5854cb951`
@@ -53,6 +54,12 @@ Since `82b57f2571`: `52cfec5` (Threaded Audio on by default) ported with row 03;
 Since `b24817b`: Deadcast PR #2 is row 17. Its `0244915` and `3ecb3a0` (native loops for the 2K
 engine) were taken out again in `5d46c54`; `de2c4f6` (trilinear alpha) is in the Vulkan renderer,
 which Flycastrophe doesn't build; `a7f9a6b` (1.2.5) has nothing for a libretro core.
+
+Since `a7f9a6b`: `d3fe0ee2` and `cb708ea1` (1.2.8) are row 21. `daaaca5`, `2c7d09a`, `956b1f0` and
+`0e70f3c` are Flycastrophe's own rows 07, 20, 19 and 18, taken by Deadcast; `404625a` and `11aefe2`
+make row 19 always on there, after a triangle-by-triangle check (an option here, on by default since #42). `a74f88b` is
+Deadcast's build flags (no stack protector, a sample profile; row 21's evidence measures the first).
+The Options pages, bench switches, versions and README have nothing for a libretro core.
 
 Rows 04, 05, 06, 07 and 13 are interleaved in Deadcast's `rec_arm64.cpp` and depend on each other,
 so they were ported as one unit (Deadcast's files as Deadcast has them, then Flycastrophe's option

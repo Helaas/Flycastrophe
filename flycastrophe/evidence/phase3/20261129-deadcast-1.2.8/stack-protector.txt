@@ -1,0 +1,41 @@
+## ssp = the port; nossp = the same with -fno-stack-protector
+armada       nossp    r1 speed  173.1% rendered  63.05/s emu 100% render  27%  4.06 ms draws    32 | emulated 2-14 s 172.1% | emulated 2-25 s 173.3%
+armada       nossp    r2 speed  172.5% rendered  62.95/s emu  99% render  27%  4.07 ms draws    32 | emulated 2-14 s 172.6% | emulated 2-25 s 173.9%
+armada       nossp    r3 speed  169.2% rendered  61.61/s emu  99% render  27%  4.26 ms draws    34 | emulated 2-14 s 171.9% | emulated 2-25 s 171.5%
+armada       nossp    r4 speed  171.1% rendered  61.93/s emu  99% render  26%  4.09 ms draws    33 | emulated 2-14 s 171.6% | emulated 2-25 s 172.1%
+armada       ssp      r1 speed  171.7% rendered  62.62/s emu 100% render  27%  4.08 ms draws    32 | emulated 2-14 s 170.1% | emulated 2-25 s 170.4%
+armada       ssp      r2 speed  170.1% rendered  62.59/s emu  99% render  27%  4.08 ms draws    32 | emulated 2-14 s 167.1% | emulated 2-25 s 169.4%
+armada       ssp      r3 speed  171.3% rendered  62.82/s emu 100% render  27%  4.05 ms draws    32 | emulated 2-14 s 171.8% | emulated 2-25 s 170.6%
+armada       ssp      r4 speed  170.9% rendered  61.59/s emu  99% render  26%  4.06 ms draws    32 | emulated 2-14 s 168.9% | emulated 2-25 s 170.7%
+crazy-taxi   nossp    r1 speed  157.8% rendered  94.59/s emu  68% render  98%  8.37 ms draws   555 | emulated 2-14 s 155.9% | emulated 2-25 s 157.2%
+crazy-taxi   nossp    r2 speed  156.6% rendered  93.88/s emu  67% render  98%  8.48 ms draws   555 | emulated 2-14 s 155.8% | emulated 2-25 s 157.0%
+crazy-taxi   nossp    r3 speed  156.9% rendered  94.09/s emu  69% render  97%  8.40 ms draws   555 | emulated 2-14 s 156.4% | emulated 2-25 s 157.6%
+crazy-taxi   nossp    r4 speed  154.7% rendered  92.76/s emu  67% render  98%  8.61 ms draws   556 | emulated 2-14 s 155.7% | emulated 2-25 s 156.0%
+crazy-taxi   ssp      r1 speed  154.5% rendered  92.62/s emu  72% render  98%  8.63 ms draws   555 | emulated 2-14 s 154.2% | emulated 2-25 s 154.4%
+crazy-taxi   ssp      r2 speed  153.5% rendered  92.02/s emu  72% render  98%  8.71 ms draws   555 | emulated 2-14 s 152.3% | emulated 2-25 s 153.3%
+crazy-taxi   ssp      r3 speed  155.7% rendered  93.30/s emu  74% render  97%  8.46 ms draws   555 | emulated 2-14 s 154.7% | emulated 2-25 s 155.9%
+crazy-taxi   ssp      r4 speed  153.4% rendered  91.93/s emu  73% render  97%  8.68 ms draws   555 | emulated 2-14 s 153.2% | emulated 2-25 s 153.7%
+nfl2k2       nossp    r1 speed  101.6% rendered  60.90/s emu  64% render  97% 14.68 ms draws   773 | emulated 2-14 s  99.8% | emulated 2-25 s  95.5%
+nfl2k2       nossp    r2 speed  101.5% rendered  60.86/s emu  65% render  96% 14.67 ms draws   772 | emulated 2-14 s 100.5% | emulated 2-25 s  95.8%
+nfl2k2       nossp    r3 speed   96.0% rendered  57.55/s emu  62% render  97% 15.49 ms draws   827 | emulated 2-14 s 100.0% | emulated 2-25 s  93.9%
+nfl2k2       nossp    r4 speed   98.3% rendered  58.90/s emu  64% render  97% 14.95 ms draws   807 | emulated 2-14 s 100.2% | emulated 2-25 s  97.1%
+nfl2k2       ssp      r1 speed   95.4% rendered  57.21/s emu  62% render  97% 15.50 ms draws   840 | emulated 2-14 s  99.8% | emulated 2-25 s  94.3%
+nfl2k2       ssp      r2 speed   96.9% rendered  58.10/s emu  63% render  97% 15.19 ms draws   814 | emulated 2-14 s  99.6% | emulated 2-25 s  95.2%
+nfl2k2       ssp      r3 speed   95.6% rendered  57.28/s emu  62% render  97% 15.51 ms draws   835 | emulated 2-14 s 100.6% | emulated 2-25 s  93.9%
+nfl2k2       ssp      r4 speed   94.9% rendered  56.88/s emu  62% render  96% 15.64 ms draws   827 | emulated 2-14 s 100.3% | emulated 2-25 s  92.8%
+sa2          nossp    r1 speed  209.1% rendered 125.33/s emu  99% render  90%  5.57 ms draws   415 | emulated 2-14 s 204.6% | emulated 2-25 s 208.5%
+sa2          nossp    r2 speed  205.8% rendered 123.40/s emu  98% render  90%  5.67 ms draws   415 | emulated 2-14 s 200.6% | emulated 2-25 s 205.8%
+sa2          nossp    r3 speed  207.8% rendered 124.58/s emu  96% render  92%  5.68 ms draws   415 | emulated 2-14 s 201.9% | emulated 2-25 s 207.0%
+sa2          nossp    r4 speed  208.6% rendered 125.01/s emu  96% render  95%  5.67 ms draws   415 | emulated 2-14 s 203.1% | emulated 2-25 s 208.8%
+sa2          ssp      r1 speed  209.8% rendered 125.71/s emu  98% render  96%  5.65 ms draws   415 | emulated 2-14 s 202.7% | emulated 2-25 s 208.6%
+sa2          ssp      r2 speed  204.5% rendered 122.64/s emu  99% render  92%  5.76 ms draws   415 | emulated 2-14 s 199.9% | emulated 2-25 s 203.2%
+sa2          ssp      r3 speed  205.3% rendered 123.08/s emu  97% render  93%  5.78 ms draws   415 | emulated 2-14 s 201.4% | emulated 2-25 s 205.3%
+sa2          ssp      r4 speed  205.2% rendered 123.00/s emu  97% render  92%  5.73 ms draws   415 | emulated 2-14 s 201.5% | emulated 2-25 s 206.0%
+crazy-taxi ssp     aica thread 120.7 ms per emulated second
+crazy-taxi nossp   aica thread 121.0 ms per emulated second
+sa2 ssp            aica thread 102.9 ms per emulated second
+sa2 nossp          aica thread 103.3 ms per emulated second
+nfl2k2 ssp         aica thread 172.4 ms per emulated second
+nfl2k2 nossp       aica thread 170.2 ms per emulated second
+armada ssp         aica thread 103.3 ms per emulated second
+armada nossp       aica thread 104.9 ms per emulated second

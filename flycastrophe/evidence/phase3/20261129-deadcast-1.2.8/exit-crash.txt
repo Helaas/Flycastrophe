@@ -1,0 +1,8 @@
+[INFO] [Core] Unloading game...
+[libretro ERROR] [COMMON] SIGSEGV @ 0x7fa3693114 invalid access to (nil)
+[libretro ERROR] [COMMON] SIGSEGV lr 0x7fa3693108 (code +fffffffffffdf108) x0 0 x1 7e484b1e10 x29 7e75436830 block 00000000 code (nil) sh4 pc 01cb29b8
+[libretro ERROR] [COMMON] SIGSEGV 0x7fa3693114 is /userdata/dc-core-bench/cores/fcr-d128_libretro.so+218114 (?)
+[libretro ERROR] [COMMON] SIGSEGV 0x7fa3693108 is /userdata/dc-core-bench/cores/fcr-d128_libretro.so+218108 (?)
+[libretro ERROR] Fatal error : segfault
+ in fault_handler -> /tmp/src/core/linux/common.cpp : 122
+[libretro ERROR] [COMMON] DEBUGBREAK!
