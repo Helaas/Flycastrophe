@@ -1,0 +1,36 @@
+== spiderman-0 19:21:03
+[libretro INFO] [BOOT] Game ID is [T13008N]
+[libretro INFO] [BOOT] Game ID is [T13008N]
+[INFO] [State] Loading state "/userdata/dc-core-bench/states/Spider-Man (USA).state.auto", 28020951 bytes.
+spiderman-0: 354 .gcda files so far
+== spiderman-1 19:22:18
+[libretro INFO] [BOOT] Game ID is [T13008N]
+[libretro INFO] [BOOT] Game ID is [T13008N]
+[INFO] [State] Loading state "/userdata/dc-core-bench/states/Spider-Man (USA).state.auto", 28158503 bytes.
+spiderman-1: 354 .gcda files so far
+== spiderman-2 19:23:33
+[libretro INFO] [BOOT] Game ID is [T13008N]
+[libretro INFO] [BOOT] Game ID is [T13008N]
+[INFO] [State] Loading state "/userdata/dc-core-bench/states/Spider-Man (USA).state.auto", 28098199 bytes.
+spiderman-2: 354 .gcda files so far
+== ecco 19:24:48
+[libretro INFO] [BOOT] Game ID is [MK-51033]
+[libretro INFO] [BOOT] Game ID is [MK-51033]
+[INFO] [State] Loading state "/userdata/dc-core-bench/states/Ecco the Dolphin - Defender of the Future (USA) (En,Fr,De,Es).state.auto", 28191580 bytes.
+ecco: 354 .gcda files so far
+== sonic 19:26:03
+[libretro INFO] [BOOT] Game ID is [MK-51000]
+[libretro INFO] [BOOT] Game ID is [MK-51000]
+[INFO] [State] Loading state "/userdata/dc-core-bench/states/Sonic Adventure (USA) (En,Ja,Fr,De,Es) (Rev A).state.auto", 36580088 bytes.
+sonic: 354 .gcda files so far
+== doa2-boot 19:27:19
+[libretro INFO] [BOOT] Game ID is [T3601N]
+[libretro INFO] [BOOT] Game ID is [T3601N]
+doa2-boot: 354 .gcda files so far
+== powerstone-boot 19:29:02
+[libretro INFO] [BOOT] Game ID is [T1201N]
+[libretro INFO] [BOOT] Game ID is [T1201N]
+powerstone-boot: 354 .gcda files so far
+/userdata/fcr-pgo/gcda/: 354 files pulled, 0 skipped. 6.0 MB/s (1543188 bytes in 0.246s)
+pulled 354 .gcda files (13 renderer) to /Volumes/Storage/UMRK/tmp/flycastrophe-pgo/rel040/train/gcda
+done 19:30:45
