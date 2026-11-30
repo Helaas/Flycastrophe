@@ -59,7 +59,7 @@ is in [evidence/](evidence/), the scripts in [bench/](bench/README.md).
 > Escape and in Crazy Taxi, frames identical in 28 scenes (`evidence/phase3/20261111-poly-setup-trim/`).
 > Then translucent polygons apart on screen grouped (2026-11-19, #32, option off by default): NFL 2K2's
 > saved play 95% to 107% speed, uncapped Crazy Taxi +4%, frames identical in 28 scenes
-> (`evidence/phase3/20261119-translucent-regroup/`).
+> (`evidence/phase3/20261119-translucent-regroup/`). On by default from 2026-11-30 (not in 0.3.0).
 > SA2's one-second stall mid-level (2026-11-19) was the 10 MB code cache filling with dropped blocks
 > and being emptied; the cache is now 32 MB, and the same 340 s run has no reset
 > (`evidence/phase3/20261119-sa2-code-cache/`).
