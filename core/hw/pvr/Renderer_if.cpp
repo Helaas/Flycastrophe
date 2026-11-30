@@ -42,6 +42,10 @@ static std::mutex mutex;
 static std::condition_variable changed;
 static TA_context *queued;	// to parse, or being parsed
 static bool stopping;
+// Flycastrophe: whether there is an initialized renderer to parse with. RetroArch destroys the GL context, and
+// the renderer with it, while the emulation thread still runs: a frame queued from then on must not start the
+// thread again (it would parse with a renderer being deleted, or none).
+static bool open;
 }
 
 static void parseLoop()
@@ -73,9 +77,9 @@ static void parseLoop()
 // the emulation thread: a frame queued for rendering
 static void parseQueued(TA_context *ctx)
 {
-	if (renderer == nullptr || !renderer->parsesOffThread())
-		return;
 	std::lock_guard<std::mutex> lock(parsing::mutex);
+	if (!parsing::open || renderer == nullptr || !renderer->parsesOffThread())
+		return;
 	if (!parsing::thread.joinable())
 	{
 		parsing::stopping = false;
@@ -101,13 +105,25 @@ static void parseStop()
 {
 	{
 		std::lock_guard<std::mutex> lock(parsing::mutex);
+		parsing::open = false;
 		if (!parsing::thread.joinable())
 			return;
 		parsing::stopping = true;
 	}
 	parsing::changed.notify_all();
 	parsing::thread.join();
-	parsing::queued = nullptr;
+	{
+		std::lock_guard<std::mutex> lock(parsing::mutex);
+		parsing::queued = nullptr;
+	}
+	parsing::changed.notify_all();
+}
+
+// a renderer is ready (rend_init_renderer)
+static void parseOpen()
+{
+	std::lock_guard<std::mutex> lock(parsing::mutex);
+	parsing::open = true;
 }
 u32 fb_w_cur = 1;
 static cResetEvent vramRollback;
@@ -576,6 +592,7 @@ bool rend_init_renderer()
 		renderer = rend_norend();
 		renderer->Init();
 	}
+	parseOpen();
 	return success;
 }
 

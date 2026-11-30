@@ -1,0 +1,3 @@
+capsnk: frames 7486 and 7672, 157 different frames in both: 157 identical, 0 differ
+ggxx: frames 12703 and 12802, 5 different frames in both: 5 identical, 0 differ
+vf4: frames 3932 and 4046, 7 different frames in both: 7 identical, 0 differ

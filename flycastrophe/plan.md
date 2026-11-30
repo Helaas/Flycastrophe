@@ -76,6 +76,8 @@ is in [evidence/](evidence/), the scripts in [bench/](bench/README.md).
 > the 0.3.0 test core and Leaf's own Flycast alike, cause unknown (`evidence/phase3/20261120-nfl2k2-gray-field/`).
 > 0.3.0 was published 2026-11-20: Flycastrophe-pak `7afeaabe` pins `aa6b3800`, core `958562b3`; its
 > training, checks and release record are in `evidence/phase3/20261120-release-0.3.0-prep/`.
+> Quitting no longer hangs or crashes now and then (2026-11-30, row 09): the parse thread could start again
+> after the renderer was gone (`evidence/phase3/20261130-parse-exit/`).
 > Release bar run 2026-11-08 ([phase3](evidence/phase3/README.md)): with audio on,
 > Flycastrophe holds 60 fps on both games with the lowest frame-time p95 (Leaf's Flycast 58.5/59.9,
 > FlyCast Fast UMRK 35.0/58.2); uncapped Crazy Taxi 71.6 vs 58.9 vs 48.5 (same scene), SA2 91.4 vs

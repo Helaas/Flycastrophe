@@ -1,0 +1,7 @@
+base 1 armada HANG
+base 3 armada HANG
+base 5 armada HANG
+base 7 armada HANG
+base 9 armada HANG
+base: 10 quits, 0 crashed, 5 hung, 5 saved the block list (delays in the last run: 2)
+fix: 10 quits, 0 crashed, 0 hung, 5 saved the block list (delays in the last run: 2)
