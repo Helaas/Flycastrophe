@@ -59,7 +59,7 @@ is in [evidence/](evidence/), the scripts in [bench/](bench/README.md).
 > Escape and in Crazy Taxi, frames identical in 28 scenes (`evidence/phase3/20261111-poly-setup-trim/`).
 > Then translucent polygons apart on screen grouped (2026-11-19, #32, option off by default): NFL 2K2's
 > saved play 95% to 107% speed, uncapped Crazy Taxi +4%, frames identical in 28 scenes
-> (`evidence/phase3/20261119-translucent-regroup/`).
+> (`evidence/phase3/20261119-translucent-regroup/`). On by default from 2026-11-30 (not in 0.3.0).
 > SA2's one-second stall mid-level (2026-11-19) was the 10 MB code cache filling with dropped blocks
 > and being emptied; the cache is now 32 MB, and the same 340 s run has no reset
 > (`evidence/phase3/20261119-sa2-code-cache/`).
@@ -78,6 +78,8 @@ is in [evidence/](evidence/), the scripts in [bench/](bench/README.md).
 > training, checks and release record are in `evidence/phase3/20261120-release-0.3.0-prep/`.
 > Deadcast 1.2.8's dynarec ported 2026-11-29 (row 21): Sega Rally 2's race 127% to 177% and Armada 126% to 171%
 > uncapped, SA2 +6%, frames identical in 25 games (`evidence/phase3/20261129-deadcast-1.2.8/`).
+> Quitting no longer hangs or crashes now and then (2026-11-30, row 09): the parse thread could start again
+> after the renderer was gone (`evidence/phase3/20261130-parse-exit/`).
 > Release bar run 2026-11-08 ([phase3](evidence/phase3/README.md)): with audio on,
 > Flycastrophe holds 60 fps on both games with the lowest frame-time p95 (Leaf's Flycast 58.5/59.9,
 > FlyCast Fast UMRK 35.0/58.2); uncapped Crazy Taxi 71.6 vs 58.9 vs 48.5 (same scene), SA2 91.4 vs

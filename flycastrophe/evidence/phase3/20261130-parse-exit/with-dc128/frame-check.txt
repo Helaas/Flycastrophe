@@ -1,0 +1,15 @@
+doa2: frames 2280 and 2333, 824 different frames in both: 824 identical, 0 differ
+powerstone: frames 4007 and 4057, 2832 different frames in both: 2832 identical, 0 differ
+segarally2: frames 2417 and 2611, 429 different frames in both: 429 identical, 0 differ
+daytona: frames 4487 and 4620, 443 different frames in both: 443 identical, 0 differ
+spiderman: frames 1882 and 2154, 889 different frames in both: 889 identical, 0 differ
+ecco: frames 2826 and 2990, 679 different frames in both: 679 identical, 0 differ
+armada: frames 2004 and 2477, 413 different frames in both: 413 identical, 0 differ
+sonicadventure: frames 1739 and 1901, 969 different frames in both: 969 identical, 0 differ
+headhunter: frames 2201 and 2333, 954 different frames in both: 954 identical, 0 differ
+capsnk: frames 2826 and 2827, 13 different frames in both: 13 identical, 0 differ
+ggxx: frames 3707 and 3769, 5 different frames in both: 5 identical, 0 differ
+dolphin: frames 2406 and 2516, 149 different frames in both: 149 identical, 0 differ
+fotns: frames 3118 and 3009, 1643 different frames in both: 1643 identical, 0 differ
+mslug6: frames 2143 and 2154, 83 different frames in both: 83 identical, 0 differ
+vf4: frames 1492 and 1524, 7 different frames in both: 7 identical, 0 differ

@@ -1,0 +1,8 @@
+port 1 armada HANG
+port 3 armada HANG
+port 5 armada HANG
+port 7 armada HANG
+port 9 armada HANG
+port 11 armada HANG
+port: 12 quits, 0 crashed, 6 hung, 12 saved the block list (delays in the last run: 2)
+combo: 12 quits, 0 crashed, 0 hung, 12 saved the block list (delays in the last run: 2)

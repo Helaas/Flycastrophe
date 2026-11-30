@@ -1,0 +1,4 @@
+port 25 armada HANG
+port 39 armada HANG
+port: 40 quits, 1 crashed, 2 hung, 39 saved the block list (delays in the last run: 0)
+combo: 40 quits, 0 crashed, 0 hung, 40 saved the block list (delays in the last run: 0)

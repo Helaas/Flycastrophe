@@ -1,0 +1,7 @@
+combo 1 armada after toggle: parse thread 1, speed 172.8% rendered 67.74, crash 0
+combo 2 sa2 after toggle: parse thread 1, speed 199.1% rendered 120.35, crash 0
+combo 3 armada after toggle: parse thread 1, speed 163.4% rendered 63.96, crash 0
+combo 4 sa2 after toggle: parse thread 1, speed 200.8% rendered 119.37, crash 0
+combo 5 armada after toggle: parse thread 1, speed 171.6% rendered 67.91, crash 0
+combo 6 sa2 after toggle: parse thread 1, speed 199.0% rendered 120.30, crash 0
+combo: 6 quits, 0 crashed, 0 hung, 6 saved the block list (delays in the last run: 0)
