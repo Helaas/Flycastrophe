@@ -1,0 +1,12 @@
+ct-play d3: hashes: frames 792 and 911, 792 different frames in both: 0 identical, 792 differ
+ct-play d3: dumps: 29 frames paired: 0 identical, 29 differ; in those, pixels differing 177 (by 16 or more: 176, worst frame 10 = 0.00% of the picture)
+sa2-play d3: hashes: frames 964 and 1172, 964 different frames in both: 0 identical, 964 differ
+sa2-play d3: dumps: 25 frames paired: 0 identical, 25 differ; in those, pixels differing 27 (by 16 or more: 27, worst frame 2 = 0.00% of the picture)
+sr2-race d3: hashes: frames 1155 and 1258, 142 different frames in both: 139 identical, 3 differ
+sr2-race d3: dumps: 4 frames paired: 4 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+powerstone2 d3: hashes: frames 3728 and 4184, 3163 different frames in both: 3018 identical, 145 differ
+powerstone2 d3: dumps: 79 frames paired: 73 identical, 6 differ; in those, pixels differing 8 (by 16 or more: 3, worst frame 2 = 0.00% of the picture)
+virtuatennis2 d3: hashes: frames 2991 and 3283, 2062 different frames in both: 1336 identical, 726 differ
+virtuatennis2 d3: dumps: 55 frames paired: 34 identical, 21 differ; in those, pixels differing 37 (by 16 or more: 34, worst frame 13 = 0.00% of the picture)
+rayman2 d3: hashes: frames 2535 and 2758, 2407 different frames in both: 2362 identical, 45 differ
+rayman2 d3: dumps: 62 frames paired: 61 identical, 1 differ; in those, pixels differing 1 (by 16 or more: 1, worst frame 1 = 0.00% of the picture)

@@ -1,0 +1,22 @@
+ct-play d1: hashes: frames 776 and 895, 776 different frames in both: 0 identical, 776 differ
+ct-play d1: dumps: 28 frames paired: 0 identical, 28 differ; in those, pixels differing 619 (by 16 or more: 523, worst frame 29 = 0.01% of the picture)
+sa2-play d1: hashes: frames 949 and 1163, 949 different frames in both: 0 identical, 949 differ
+sa2-play d1: dumps: 25 frames paired: 0 identical, 25 differ; in those, pixels differing 5884 (by 16 or more: 5605, worst frame 227 = 0.07% of the picture)
+sr2-race d1: hashes: frames 1152 and 1252, 142 different frames in both: 31 identical, 111 differ
+sr2-race d1: dumps: 4 frames paired: 1 identical, 3 differ; in those, pixels differing 4 (by 16 or more: 4, worst frame 2 = 0.00% of the picture)
+soulcalibur d1: hashes: frames 4294 and 4829, 4166 different frames in both: 4166 identical, 0 differ
+soulcalibur d1: dumps: 88 frames paired: 88 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+sonicadventure d1: hashes: frames 1903 and 1950, 1626 different frames in both: 1626 identical, 0 differ
+sonicadventure d1: dumps: 34 frames paired: 34 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+powerstone2 d1: hashes: frames 3711 and 4182, 3146 different frames in both: 729 identical, 2417 differ
+powerstone2 d1: dumps: 79 frames paired: 19 identical, 60 differ; in those, pixels differing 1612027 (by 16 or more: 1592424, worst frame 113920 = 37.08% of the picture)
+virtuatennis2 d1: hashes: frames 2978 and 3285, 2049 different frames in both: 866 identical, 1183 differ
+virtuatennis2 d1: dumps: 55 frames paired: 15 identical, 40 differ; in those, pixels differing 101648 (by 16 or more: 96365, worst frame 9775 = 3.18% of the picture)
+jetgrind d1: hashes: frames 2065 and 2268, 564 different frames in both: 552 identical, 12 differ
+jetgrind d1: dumps: 10 frames paired: 10 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+crazytaxi2 d1: hashes: frames 3840 and 4133, 432 different frames in both: 432 identical, 0 differ
+crazytaxi2 d1: dumps: 12 frames paired: 12 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+msr d1: hashes: frames 2303 and 2391, 1144 different frames in both: 1144 identical, 0 differ
+msr d1: dumps: 29 frames paired: 29 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+rayman2 d1: hashes: frames 2390 and 2655, 1492 different frames in both: 417 identical, 1075 differ
+rayman2 d1: dumps: 33 frames paired: 12 identical, 21 differ; in those, pixels differing 135 (by 16 or more: 80, worst frame 25 = 0.01% of the picture)

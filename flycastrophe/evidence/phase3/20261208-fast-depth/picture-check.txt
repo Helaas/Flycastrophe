@@ -1,0 +1,75 @@
+ct-play: Fast Depth: on
+ct-play: main and off: frames 784 and 788, 784 different frames in both: 784 identical, 0 differ
+ct-play: off and on: 28 frames paired: 0 identical, 28 differ; in those, pixels differing 169 (by 16 or more: 168, worst frame 10 = 0.00% of the picture)
+sa2-play: Fast Depth: on
+sa2-play: main and off: frames 963 and 978, 963 different frames in both: 963 identical, 0 differ
+sa2-play: off and on: 25 frames paired: 0 identical, 25 differ; in those, pixels differing 27 (by 16 or more: 27, worst frame 2 = 0.00% of the picture)
+sr2-race: Fast Depth: on
+sr2-race: main and off: frames 1162 and 1162, 142 different frames in both: 142 identical, 0 differ
+sr2-race: off and on: 4 frames paired: 4 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+soulcalibur: Fast Depth: on
+soulcalibur: main and off: frames 3820 and 3922, 3692 different frames in both: 3692 identical, 0 differ
+soulcalibur: off and on: 83 frames paired: 83 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+sonicadventure: Fast Depth: on
+sonicadventure: main and off: frames 1746 and 1752, 1469 different frames in both: 1469 identical, 0 differ
+sonicadventure: off and on: 32 frames paired: 32 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+powerstone: Fast Depth: on
+powerstone: main and off: frames 3615 and 3681, 3128 different frames in both: 3128 identical, 0 differ
+powerstone: off and on: 75 frames paired: 74 identical, 1 differ; in those, pixels differing 1 (by 16 or more: 1, worst frame 1 = 0.00% of the picture)
+powerstone2: Fast Depth: on
+powerstone2: main and off: frames 3436 and 3467, 2871 different frames in both: 2871 identical, 0 differ
+powerstone2: off and on: 77 frames paired: 72 identical, 5 differ; in those, pixels differing 7 (by 16 or more: 2, worst frame 2 = 0.00% of the picture)
+virtuatennis2: Fast Depth: on
+virtuatennis2: main and off: frames 2738 and 2773, 1810 different frames in both: 1810 identical, 0 differ
+virtuatennis2: off and on: 49 frames paired: 30 identical, 19 differ; in those, pixels differing 33 (by 16 or more: 30, worst frame 13 = 0.00% of the picture)
+jetgrind: Fast Depth: on
+jetgrind: main and off: frames 1945 and 1977, 564 different frames in both: 564 identical, 0 differ
+jetgrind: off and on: 10 frames paired: 10 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+crazytaxi2: Fast Depth: on
+crazytaxi2: main and off: frames 3456 and 3509, 432 different frames in both: 432 identical, 0 differ
+crazytaxi2: off and on: 12 frames paired: 12 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+msr: Fast Depth: on
+msr: main and off: frames 2077 and 2097, 1050 different frames in both: 1050 identical, 0 differ
+msr: off and on: 28 frames paired: 28 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+rayman2: Fast Depth: on
+rayman2: main and off: frames 2191 and 2209, 2063 different frames in both: 2063 identical, 0 differ
+rayman2: off and on: 32 frames paired: 30 identical, 2 differ; in those, pixels differing 32 (by 16 or more: 16, worst frame 15 = 0.00% of the picture)
+ikaruga: Fast Depth: on
+ikaruga: main and off: frames 3558 and 3650, 415 different frames in both: 415 identical, 0 differ
+ikaruga: off and on: 13 frames paired: 13 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+toycommander: Fast Depth: on
+toycommander: main and off: frames 1666 and 1683, 1518 different frames in both: 1518 identical, 0 differ
+toycommander: off and on: 39 frames paired: 39 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+techromancer: Fast Depth: on
+techromancer: main and off: frames 3274 and 3291, 1894 different frames in both: 1894 identical, 0 differ
+techromancer: off and on: 55 frames paired: 55 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+projectjustice: Fast Depth: on
+projectjustice: main and off: frames 3160 and 3221, 419 different frames in both: 419 identical, 0 differ
+projectjustice: off and on: 12 frames paired: 12 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+dynamitecop: Fast Depth: on
+dynamitecop: main and off: frames 2778 and 2852, 422 different frames in both: 422 identical, 0 differ
+dynamitecop: off and on: 12 frames paired: 12 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+mvc2: Fast Depth: on
+mvc2: main and off: frames 3927 and 4007, 427 different frames in both: 427 identical, 0 differ
+mvc2: off and on: 12 frames paired: 12 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+rez: Fast Depth: on
+rez: main and off: frames 3371 and 3430, 415 different frames in both: 415 identical, 0 differ
+rez: off and on: 6 frames paired: 6 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+grandia2: Fast Depth: on
+grandia2: main and off: frames 3894 and 4007, 839 different frames in both: 839 identical, 0 differ
+grandia2: off and on: 20 frames paired: 20 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+doa2m: Fast Depth: on
+doa2m: main and off: frames 2973 and 2980, 2494 different frames in both: 2494 identical, 0 differ
+doa2m: off and on: 63 frames paired: 63 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+vs2_2k: Fast Depth: on
+vs2_2k: main and off: frames 1730 and 1741, 336 different frames in both: 336 identical, 0 differ
+vs2_2k: off and on: 9 frames paired: 9 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+dolphin: Fast Depth: on
+dolphin: main and off: frames 2036 and 2307, 1872 different frames in both: 1872 identical, 0 differ
+dolphin: off and on: 66 frames paired: 58 identical, 8 differ; in those, pixels differing 8 (by 16 or more: 5, worst frame 1 = 0.00% of the picture)
+fotns: Fast Depth: on
+fotns: main and off: frames 2256 and 2833, 941 different frames in both: 941 identical, 0 differ
+fotns: off and on: 39 frames paired: 39 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
+mslug6: Fast Depth: on
+mslug6: main and off: frames 1895 and 2137, 436 different frames in both: 436 identical, 0 differ
+mslug6: off and on: 16 frames paired: 16 identical, 0 differ; in those, pixels differing 0 (by 16 or more: 0, worst frame 0 = 0.00% of the picture)
