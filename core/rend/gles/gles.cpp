@@ -1431,7 +1431,14 @@ bool OpenGLRenderer::renderFrame(int width, int height)
 	else
 		glcache.ClearColor(0.f, 0.f, 0.f, 0.f);
 
-	if (is_rtt || gl.rendContext->clearFramebuffer)
+	// Flycastrophe, after nodosumi's tile-GPU pass: a frame that isn't clipped is cleared as well. The
+	// background plane covers it, so no pixel changes, and a tile GPU doesn't first load the last frame's
+	// colour into every tile.
+	const Rect clearClip = gl.matrices.getBaseScissor();
+	const bool unclipped = clearClip.origin.x == 0 && clearClip.origin.y == 0
+			&& clearClip.size.x >= (int)gl.rendContext->framebufferWidth
+			&& clearClip.size.y >= (int)gl.rendContext->framebufferHeight;
+	if (is_rtt || gl.rendContext->clearFramebuffer || unclipped)
 		glClear(GL_COLOR_BUFFER_BIT);
 	//move vertex to gpu
 	//Main VBO
