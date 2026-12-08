@@ -394,6 +394,10 @@ void GlFramebuffer::makeFramebuffer(bool withDepth)
 		// glRenderbufferStorage will fix this and will allocate a depth buffer
 		if (gl.is_gles)
 		{
+			// Flycastrophe Fast Depth: 1/w itself is the depth, which takes a float's precision
+			if (gl.fastDepth)
+				glRenderbufferStorage(GL_RENDERBUFFER, FastDepthBufferFormat, width, height);
+			else
 #if defined(GL_DEPTH24_STENCIL8)
 	        if (gl.gl_major >= 3)
 	            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height);

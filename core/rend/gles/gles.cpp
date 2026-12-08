@@ -123,7 +123,17 @@ void main()
 	#if DIV_POS_Z != 1
 		vtx_uv.xy *= vpos.z;
 		vpos.w = 1.0;
-		vpos.z = 0.0;
+		#if FAST_DEPTH == 1
+			// Flycastrophe Fast Depth (an idea of nodosumi's): the depth comes from here, so the GPU can test
+			// it before it shades a fragment. 1/w is linear across a polygon on screen, so it is the depth
+			// itself, scaled, up to 65536 and squeezed into the rest of the range above. Clip space z runs
+			// from 0 to 1 (initFastDepth) and the depth buffer is a float, which keeps a float's precision
+			// where 1/w is small (far away).
+			highp float iw = max(vpos.z, 0.0);
+			vpos.z = iw <= 65536.0 ? iw * (1.0 / 131072.0) : 1.0 - 32768.0 / iw;
+		#else
+			vpos.z = 0.0;
+		#endif
 	#endif
 #endif
 	gl_Position = vpos;
@@ -355,12 +365,15 @@ void main()
 
 	//color.rgb = vec3(vtx_uv.z * sp_FOG_DENSITY / 128.0);
 #if TARGET_GL != GLES2
+#if FAST_DEPTH != 1
+	// Flycastrophe Fast Depth: writing gl_FragDepth at all turns the early depth test off
 #if DIV_POS_Z == 1
 	highp float w = 100000.0 / vtx_uv.z;
 #else
 	highp float w = 100000.0 * vtx_uv.z;
 #endif
 	gl_FragDepth = log2(1.0 + max(w, -0.999999)) / 34.0;
+#endif
 
 #if DITHERING == 1
 	mediump float ditherTable[16] = float[](
@@ -387,12 +400,15 @@ in highp vec3 vtx_uv;
 void main()
 {
 #if TARGET_GL != GLES2
+#if FAST_DEPTH != 1
+	// Flycastrophe Fast Depth: writing gl_FragDepth at all turns the early depth test off
 #if DIV_POS_Z == 1
 	highp float w = 100000.0 / vtx_uv.z;
 #else
 	highp float w = 100000.0 * vtx_uv.z;
 #endif
 	gl_FragDepth = log2(1.0 + max(w, -0.999999)) / 34.0;
+#endif
 #endif
 	gl_FragColor=vec4(0.0, 0.0, 0.0, sp_ShaderColor);
 }
@@ -787,6 +803,7 @@ public:
 	VertexSource(bool gouraud, bool divPosZ) : OpenGlSource() {
 		addConstant("pp_Gouraud", gouraud);
 		addConstant("DIV_POS_Z", divPosZ);
+		addConstant("FAST_DEPTH", gl.fastDepth && !divPosZ);
 
 		addSource(VertexCompatShader);
 		addSource(GouraudSource);
@@ -813,6 +830,7 @@ public:
 		addConstant("pp_TriLinear", s->trilinear);
 		addConstant("pp_Palette", s->palette);
 		addConstant("DIV_POS_Z", s->divPosZ);
+		addConstant("FAST_DEPTH", gl.fastDepth && !s->divPosZ && !s->naomi2);
 		addConstant("DITHERING", s->dithering);
 
 		addSource(PixelCompatShader);
@@ -903,6 +921,7 @@ static void create_modvol_shader()
 	OpenGlSource fragmentShader;
 	fragmentShader.addConstant("pp_Gouraud", 0)
 			.addConstant("DIV_POS_Z", config::NativeDepthInterpolation)
+			.addConstant("FAST_DEPTH", gl.fastDepth && !config::NativeDepthInterpolation)
 			.addSource(PixelCompatShader)
 			.addSource(GouraudSource)
 			.addSource(ModifierVolumeShader);
@@ -916,6 +935,7 @@ static void create_modvol_shader()
 	{
 		N2VertexSource n2vertexShader(false, true, false);
 		fragmentShader.setConstant("DIV_POS_Z", false);
+		fragmentShader.setConstant("FAST_DEPTH", false);
 		gl.n2ModVolShader.program = gl_CompileAndLink(n2vertexShader.generate().c_str(), fragmentShader.generate().c_str());
 		gl.n2ModVolShader.ndcMat = glGetUniformLocation(gl.n2ModVolShader.program, "ndcMat");
 		gl.n2ModVolShader.sp_ShaderColor = glGetUniformLocation(gl.n2ModVolShader.program, "sp_ShaderColor");
@@ -925,6 +945,45 @@ static void create_modvol_shader()
 	}
 }
 
+// Flycastrophe Fast Depth, after nodosumi's fast depth (https://github.com/cloudwithax/nodosumi): Flycast's
+// GLES 3 shaders write gl_FragDepth, a logarithm of 1/w, for every fragment, and a shader that writes the
+// depth gets no early depth test: hidden fragments are shaded in full. With the option on, the vertex shader
+// gives the depth instead. nodosumi maps 1/w into a 24-bit buffer, which makes surfaces close together
+// fight (flycastrophe/evidence/phase3/20261208-fast-depth); here the buffer is a 32-bit float and clip
+// space z runs from 0 to 1, so the window depth is the clip z itself and keeps its precision near 0.
+// That takes glClipControlEXT. Mali's g13p0 driver has it and honours it without listing
+// GL_EXT_clip_control, so it is looked up and tried rather than read off the extension list. Without it,
+// the option does nothing. Decided once per renderer: the shaders and depth buffers are made for it.
+static void initFastDepth()
+{
+	gl.fastDepth = false;
+	gl.clipControl = nullptr;
+#if defined(LIBRETRO) && defined(FLYCASTROPHE) && !defined(GLES2)
+	// Naomi 2's shaders have a projection and a depth of their own
+	if (!config::FastDepth || !gl.is_gles || gl.gl_major < 3 || settings.platform.isNaomi2())
+		return;
+	glsm_ctx_proc_address_t proc{};
+	if (glsm_ctl(GLSM_CTL_PROC_ADDRESS_GET, &proc) && proc.addr != nullptr)
+		gl.clipControl = (void (*)(GLenum, GLenum))proc.addr("glClipControlEXT");
+	bool works = false;
+	if (gl.clipControl != nullptr)
+	{
+		while (glGetError() != GL_NO_ERROR)
+			;
+		gl.clipControl(FastDepthLowerLeft, FastDepthZeroToOne);
+		GLint mode = 0;
+		glGetIntegerv(FastDepthClipDepthMode, &mode);
+		works = glGetError() == GL_NO_ERROR && mode == FastDepthZeroToOne;
+		gl.clipControl(FastDepthLowerLeft, FastDepthNegativeOneToOne);
+		while (glGetError() != GL_NO_ERROR)
+			;
+	}
+	gl.fastDepth = works;
+	NOTICE_LOG(RENDERER, "Flycastrophe Fast Depth: %s", works ? "on"
+			: gl.clipControl == nullptr ? "off, the driver has no glClipControlEXT" : "off, the driver refused glClipControlEXT");
+#endif
+}
+
 static void gl_create_resources()
 {
 	if (gl.vbo.geometry != nullptr)
@@ -932,6 +991,7 @@ static void gl_create_resources()
 		return;
 
 	findGLVersion();
+	initFastDepth();
 
 #ifndef LIBRETRO
 	if (gl.gl_major >= 3)
@@ -1355,6 +1415,10 @@ bool OpenGLRenderer::renderFrame(int width, int height)
 
 	//Color is cleared by the background plane
 
+	// Flycastrophe Fast Depth: clip space z from 0 to 1 while the frame is drawn. RetroArch draws with this
+	// context too, so it is put back below.
+	if (gl.fastDepth)
+		gl.clipControl(FastDepthLowerLeft, FastDepthZeroToOne);
 	glcache.Disable(GL_SCISSOR_TEST);
 
 	glcache.DepthMask(GL_TRUE);
@@ -1414,6 +1478,8 @@ bool OpenGLRenderer::renderFrame(int width, int height)
 	}
 
 	DrawStrips();
+	if (gl.fastDepth)
+		gl.clipControl(FastDepthLowerLeft, FastDepthNegativeOneToOne);
 	if (perfFrameHash() && !is_rtt)
 		hashFrame(width, height);
 #ifdef LIBRETRO
