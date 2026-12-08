@@ -1280,6 +1280,24 @@ static void hashFrame(int width, int height)
 	mixBytes(pixels.data(), pixels.size());
 	NOTICE_LOG(RENDERER, "Flycastrophe glhash: in %016llx out %016llx", (unsigned long long)input, (unsigned long long)h);
 
+	// FLYCASTROPHE_GLDUMPDIR=<folder> with FLYCASTROPHE_GLDUMPMOD=<n>: every frame whose input hash is a
+	// multiple of n, as <input hash>.raw, so two runs dump the same frames (for a change that may move a
+	// few pixels, which the hashes can only call different)
+	static const char *dumpDir = getenv("FLYCASTROPHE_GLDUMPDIR");
+	static const u64 dumpMod = getenv("FLYCASTROPHE_GLDUMPMOD") != nullptr ? strtoull(getenv("FLYCASTROPHE_GLDUMPMOD"), nullptr, 10) : 0;
+	if (dumpDir != nullptr && dumpMod != 0 && (input >> 8) % dumpMod == 0)
+	{
+		char path[512];
+		snprintf(path, sizeof(path), "%s/%016llx.raw", dumpDir, (unsigned long long)input);
+		FILE *f = fopen(path, "wbx");	// once per frame: not over a file that is there
+		if (f != nullptr)
+		{
+			fprintf(f, "%d %d\n", width, height);
+			fwrite(pixels.data(), 1, pixels.size(), f);
+			fclose(f);
+		}
+	}
+
 	static const char *dump = getenv("FLYCASTROPHE_GLDUMP");
 	if (dump != nullptr && strchr(dump, ':') != nullptr && strtoull(dump, nullptr, 16) == input)
 	{
