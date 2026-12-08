@@ -329,6 +329,10 @@ struct gl_ctx
 	bool prim_restart_supported;
 	bool prim_restart_fixed_supported;
 	bool bogusBlitFramebuffer;
+	// Flycastrophe Fast Depth (gles.cpp, initFastDepth): on for this renderer's shaders and depth buffers,
+	// and the driver's glClipControlEXT
+	bool fastDepth = false;
+	void (*clipControl)(GLenum origin, GLenum depth) = nullptr;
 	rend_context *rendContext = nullptr;
 	TransformMatrix matrices;
 
@@ -336,6 +340,14 @@ struct gl_ctx
 };
 
 extern gl_ctx gl;
+
+// Flycastrophe Fast Depth: GL_EXT_clip_control's names and the float depth format, which not every GL
+// header here has
+constexpr GLenum FastDepthLowerLeft = 0x8CA1;			// GL_LOWER_LEFT_EXT
+constexpr GLenum FastDepthNegativeOneToOne = 0x935E;	// GL_NEGATIVE_ONE_TO_ONE_EXT
+constexpr GLenum FastDepthZeroToOne = 0x935F;			// GL_ZERO_TO_ONE_EXT
+constexpr GLenum FastDepthClipDepthMode = 0x935D;		// GL_CLIP_DEPTH_MODE_EXT
+constexpr GLenum FastDepthBufferFormat = 0x8CAD;		// GL_DEPTH32F_STENCIL8
 
 inline void GlVertexArray::bindVertexArray(GLuint vao)
 {

@@ -1,0 +1,287 @@
+diff --git a/core/rend/gles/gles.cpp b/core/rend/gles/gles.cpp
+index 2e668959..710b5c58 100644
+--- a/core/rend/gles/gles.cpp
++++ b/core/rend/gles/gles.cpp
+@@ -1,3 +1,5 @@
++#include <chrono>
++#include <dlfcn.h>
+ #include "glcache.h"
+ #include "gles.h"
+ #include "quad.h"
+@@ -123,7 +125,19 @@ void main()
+ 	#if DIV_POS_Z != 1
+ 		vtx_uv.xy *= vpos.z;
+ 		vpos.w = 1.0;
+-		vpos.z = 0.0;
++		#if FAST_DEPTH == 1
++			// experiment (nodosumi's fast depth): the depth from the vertex, affine in 1/w up to 16 and
++			// squeezed above, so the GPU can test it before shading
++			highp float iw = max(vpos.z, 0.0);
++			vpos.z = iw <= 16.0 ? iw * (30.0 / 256.0) - 1.0 : 1.0 - 2.0 / iw;
++		#elif FAST_DEPTH == 2
++			// the same with clip space z from 0 to 1 and a float depth buffer: 1/w itself, scaled, is
++			// the depth, with a float's precision where it is small (far away)
++			highp float iw = max(vpos.z, 0.0);
++			vpos.z = iw <= 16.0 ? iw * (1.0 / 32.0) : 1.0 - 8.0 / iw;
++		#else
++			vpos.z = 0.0;
++		#endif
+ 	#endif
+ #endif
+ 	gl_Position = vpos;
+@@ -355,12 +369,14 @@ void main()
+ 
+ 	//color.rgb = vec3(vtx_uv.z * sp_FOG_DENSITY / 128.0);
+ #if TARGET_GL != GLES2
++#if FAST_DEPTH == 0
+ #if DIV_POS_Z == 1
+ 	highp float w = 100000.0 / vtx_uv.z;
+ #else
+ 	highp float w = 100000.0 * vtx_uv.z;
+ #endif
+ 	gl_FragDepth = log2(1.0 + max(w, -0.999999)) / 34.0;
++#endif
+ 
+ #if DITHERING == 1
+ 	mediump float ditherTable[16] = float[](
+@@ -387,12 +403,14 @@ in highp vec3 vtx_uv;
+ void main()
+ {
+ #if TARGET_GL != GLES2
++#if FAST_DEPTH == 0
+ #if DIV_POS_Z == 1
+ 	highp float w = 100000.0 / vtx_uv.z;
+ #else
+ 	highp float w = 100000.0 * vtx_uv.z;
+ #endif
+ 	gl_FragDepth = log2(1.0 + max(w, -0.999999)) / 34.0;
++#endif
+ #endif
+ 	gl_FragColor=vec4(0.0, 0.0, 0.0, sp_ShaderColor);
+ }
+@@ -656,7 +674,26 @@ GLuint gl_CompileShader(const char* shader,GLuint type)
+ 	return rv;
+ }
+ 
++static GLuint gl_CompileAndLinkTimed(const char *vertexShader, const char *fragmentShader);
++// experiment: FCR_X_SHADERLOG=1 logs what each program costs to compile and link
+ GLuint gl_CompileAndLink(const char *vertexShader, const char *fragmentShader)
++{
++	static const bool logIt = getenv("FCR_X_SHADERLOG") != nullptr;
++	if (!logIt)
++		return gl_CompileAndLinkTimed(vertexShader, fragmentShader);
++	const auto t0 = std::chrono::steady_clock::now();
++	GLuint program = gl_CompileAndLinkTimed(vertexShader, fragmentShader);
++	GLint status;
++	glGetProgramiv(program, GL_LINK_STATUS, &status);	// the driver may defer the work to here
++	static double total;
++	static int count;
++	const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
++	total += ms;
++	NOTICE_LOG(RENDERER, "Flycastrophe shader: program %d in %.1f ms (%d programs, %.0f ms in all)", program, ms, ++count, total);
++	return program;
++}
++
++static GLuint gl_CompileAndLinkTimed(const char *vertexShader, const char *fragmentShader)
+ {
+ 	//create shaders
+ 	GLuint vs = gl_CompileShader(vertexShader, GL_VERTEX_SHADER);
+@@ -781,12 +818,83 @@ PipelineShader *GetProgram(bool cp_AlphaTest, bool pp_InsideClipping,
+ 	return shader;
+ }
+ 
++// Experiments after nodosumi (not for merging as they are): FCR_X_FASTDEPTH, FCR_X_DISCARD, FCR_X_CLEAR
++static bool fcrxEnv(const char *name) {
++	const char *v = getenv(name);
++	return v != nullptr && v[0] == '1';
++}
++typedef void (*FcrxClipControlFn)(GLenum, GLenum);
++static FcrxClipControlFn fcrxClipControl;
++// 0: depth per fragment (as upstream); 1: from the vertex, 24-bit; 2: from the vertex, float depth and
++// clip space z 0 to 1 (GL_EXT_clip_control), falling back to 1 without the extension
++int fcrxFastDepthMode()
++{
++	static int mode = -1;
++	if (mode == -1)
++	{
++		const char *v = getenv("FCR_X_FASTDEPTH");
++		mode = v == nullptr ? 0 : atoi(v);
++		if (getenv("FCR_X_EXTLOG") != nullptr && gl.gl_major >= 3)
++		{
++			const char *all = (const char *)glGetString(GL_EXTENSIONS);
++			for (const char *p = all; p != nullptr && *p != 0; ) {
++				const char *e = strchr(p, ' ');
++				const int len = e != nullptr ? (int)(e - p) : (int)strlen(p);
++				NOTICE_LOG(RENDERER, "Flycastrophe ext: %.*s", len, p);
++				p = e != nullptr ? e + 1 : p + len;
++			}
++		}
++		if (mode == 3)
++		{
++			// the driver has the name but doesn't list the extension: try the call anyway
++			fcrxClipControl = (FcrxClipControlFn)dlsym(RTLD_DEFAULT, "glClipControlEXT");
++			GLenum err = GL_INVALID_OPERATION;
++			if (fcrxClipControl != nullptr)
++			{
++				while (glGetError() != GL_NO_ERROR) {}
++				fcrxClipControl(0x8CA1, 0x935F);
++				err = glGetError();
++				GLint depthMode = 0;
++				glGetIntegerv(0x935D /* GL_CLIP_DEPTH_MODE_EXT */, &depthMode);
++				const GLenum getErr = glGetError();
++				NOTICE_LOG(RENDERER, "FCR_X_FASTDEPTH=3: clip depth mode reads %x (error %x)", depthMode, getErr);
++				fcrxClipControl(0x8CA1, 0x935E);
++				while (glGetError() != GL_NO_ERROR) {}
++			}
++			NOTICE_LOG(RENDERER, "FCR_X_FASTDEPTH=3: glClipControlEXT %s, error %x", fcrxClipControl != nullptr ? "found" : "missing", err);
++			mode = fcrxClipControl != nullptr && err == GL_NO_ERROR ? 4 : 1;
++		}
++		if (mode == 4)
++			mode = 2;
++		else if (mode == 2)
++		{
++			bool ext = false;
++			if (gl.gl_major >= 3)
++			{
++				// glGetStringi returns nothing through the libretro GL bindings on GLES
++				const char *all = (const char *)glGetString(GL_EXTENSIONS);
++				ext = all != nullptr && strstr(all, "GL_EXT_clip_control") != nullptr;
++			}
++			fcrxClipControl = ext ? (FcrxClipControlFn)dlsym(RTLD_DEFAULT, "glClipControlEXT") : nullptr;
++			if (fcrxClipControl == nullptr)
++				mode = 1;
++			NOTICE_LOG(RENDERER, "FCR_X_FASTDEPTH=2: GL_EXT_clip_control %s, glClipControlEXT %s: mode %d",
++					ext ? "yes" : "no", fcrxClipControl != nullptr ? "found" : "missing", mode);
++		}
++	}
++	return mode;
++}
++static int fcrxFastDepth() { return fcrxFastDepthMode(); }
++static bool fcrxDiscard() { static const bool on = fcrxEnv("FCR_X_DISCARD"); return on; }
++static bool fcrxClear() { static const bool on = fcrxEnv("FCR_X_CLEAR"); return on; }
++
+ class VertexSource : public OpenGlSource
+ {
+ public:
+ 	VertexSource(bool gouraud, bool divPosZ) : OpenGlSource() {
+ 		addConstant("pp_Gouraud", gouraud);
+ 		addConstant("DIV_POS_Z", divPosZ);
++		addConstant("FAST_DEPTH", divPosZ ? 0 : fcrxFastDepth());
+ 
+ 		addSource(VertexCompatShader);
+ 		addSource(GouraudSource);
+@@ -813,6 +921,7 @@ public:
+ 		addConstant("pp_TriLinear", s->trilinear);
+ 		addConstant("pp_Palette", s->palette);
+ 		addConstant("DIV_POS_Z", s->divPosZ);
++		addConstant("FAST_DEPTH", s->divPosZ || s->naomi2 ? 0 : fcrxFastDepth());
+ 		addConstant("DITHERING", s->dithering);
+ 
+ 		addSource(PixelCompatShader);
+@@ -903,6 +1012,7 @@ static void create_modvol_shader()
+ 	OpenGlSource fragmentShader;
+ 	fragmentShader.addConstant("pp_Gouraud", 0)
+ 			.addConstant("DIV_POS_Z", config::NativeDepthInterpolation)
++			.addConstant("FAST_DEPTH", config::NativeDepthInterpolation ? 0 : fcrxFastDepth())
+ 			.addSource(PixelCompatShader)
+ 			.addSource(GouraudSource)
+ 			.addSource(ModifierVolumeShader);
+@@ -916,6 +1026,7 @@ static void create_modvol_shader()
+ 	{
+ 		N2VertexSource n2vertexShader(false, true, false);
+ 		fragmentShader.setConstant("DIV_POS_Z", false);
++		fragmentShader.setConstant("FAST_DEPTH", false);
+ 		gl.n2ModVolShader.program = gl_CompileAndLink(n2vertexShader.generate().c_str(), fragmentShader.generate().c_str());
+ 		gl.n2ModVolShader.ndcMat = glGetUniformLocation(gl.n2ModVolShader.program, "ndcMat");
+ 		gl.n2ModVolShader.sp_ShaderColor = glGetUniformLocation(gl.n2ModVolShader.program, "sp_ShaderColor");
+@@ -1220,6 +1331,24 @@ static void hashFrame(int width, int height)
+ 	mixBytes(pixels.data(), pixels.size());
+ 	NOTICE_LOG(RENDERER, "Flycastrophe glhash: in %016llx out %016llx", (unsigned long long)input, (unsigned long long)h);
+ 
++	// experiment: every frame whose input hash is a multiple of FCR_X_DUMPMOD, once, into FCR_X_DUMPDIR
++	static const char *dumpDir = getenv("FCR_X_DUMPDIR");
++	static const u64 dumpMod = getenv("FCR_X_DUMPMOD") != nullptr ? strtoull(getenv("FCR_X_DUMPMOD"), nullptr, 10) : 0;
++	static u64 lastDumped;
++	if (dumpDir != nullptr && dumpMod != 0 && (input >> 8) % dumpMod == 0 && input != lastDumped)
++	{
++		lastDumped = input;
++		char path[512];
++		snprintf(path, sizeof(path), "%s/%016llx.raw", dumpDir, (unsigned long long)input);
++		FILE *f = fopen(path, "wbx");
++		if (f != nullptr)
++		{
++			fprintf(f, "%d %d\n", width, height);
++			fwrite(pixels.data(), 1, pixels.size(), f);
++			fclose(f);
++		}
++	}
++
+ 	static const char *dump = getenv("FLYCASTROPHE_GLDUMP");
+ 	if (dump != nullptr && strchr(dump, ':') != nullptr && strtoull(dump, nullptr, 16) == input)
+ 	{
+@@ -1355,6 +1484,8 @@ bool OpenGLRenderer::renderFrame(int width, int height)
+ 
+ 	//Color is cleared by the background plane
+ 
++	if (fcrxFastDepth() == 2)
++		fcrxClipControl(0x8CA1 /* GL_LOWER_LEFT_EXT */, 0x935F /* GL_ZERO_TO_ONE_EXT */);
+ 	glcache.Disable(GL_SCISSOR_TEST);
+ 
+ 	glcache.DepthMask(GL_TRUE);
+@@ -1367,7 +1498,7 @@ bool OpenGLRenderer::renderFrame(int width, int height)
+ 	else
+ 		glcache.ClearColor(0.f, 0.f, 0.f, 0.f);
+ 
+-	if (is_rtt || gl.rendContext->clearFramebuffer)
++	if (is_rtt || gl.rendContext->clearFramebuffer || fcrxClear())
+ 		glClear(GL_COLOR_BUFFER_BIT);
+ 	//move vertex to gpu
+ 	//Main VBO
+@@ -1414,8 +1545,26 @@ bool OpenGLRenderer::renderFrame(int width, int height)
+ 	}
+ 
+ 	DrawStrips();
++	if (fcrxFastDepth() == 2)
++		// RetroArch's own drawing shares this context
++		fcrxClipControl(0x8CA1 /* GL_LOWER_LEFT_EXT */, 0x935E /* GL_NEGATIVE_ONE_TO_ONE_EXT */);
+ 	if (perfFrameHash() && !is_rtt)
+ 		hashFrame(width, height);
++#ifndef GLES2
++	if (fcrxDiscard() && gl.gl_major >= 3) {
++		// depth and stencil are cleared before the next frame: a tile GPU need not write them out
++		glcache.Disable(GL_SCISSOR_TEST);
++		static const GLenum attachments[] = { GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT };
++		typedef void (*InvalidateFn)(GLenum, GLsizei, const GLenum *);
++		static const InvalidateFn invalidate = (InvalidateFn)dlsym(RTLD_DEFAULT, "glInvalidateFramebuffer");
++		if (invalidate != nullptr)
++			invalidate(GL_FRAMEBUFFER, 2, attachments);
++		else {
++			static bool told;
++			if (!told) { told = true; WARN_LOG(RENDERER, "FCR_X_DISCARD: no glInvalidateFramebuffer"); }
++		}
++	}
++#endif
+ #ifdef LIBRETRO
+ 	if (!is_rtt && !config::EmulateFramebuffer)
+ 		postProcessor.render(glsm_get_current_framebuffer());
+diff --git a/core/rend/gles/gltex.cpp b/core/rend/gles/gltex.cpp
+index cedf3c59..4dbfa97e 100644
+--- a/core/rend/gles/gltex.cpp
++++ b/core/rend/gles/gltex.cpp
+@@ -1,5 +1,6 @@
+ #include "glcache.h"
+ #include "gles.h"
++int fcrxFastDepthMode();
+ #include "hw/pvr/pvr_mem.h"
+ 
+ #include <memory>
+@@ -394,6 +395,9 @@ void GlFramebuffer::makeFramebuffer(bool withDepth)
+ 		// glRenderbufferStorage will fix this and will allocate a depth buffer
+ 		if (gl.is_gles)
+ 		{
++			if (gl.gl_major >= 3 && fcrxFastDepthMode() == 2)
++				glRenderbufferStorage(GL_RENDERBUFFER, 0x8CAD /* GL_DEPTH32F_STENCIL8 */, width, height);
++			else
+ #if defined(GL_DEPTH24_STENCIL8)
+ 	        if (gl.gl_major >= 3)
+ 	            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height);

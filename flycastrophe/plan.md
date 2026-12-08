@@ -78,6 +78,8 @@ is in [evidence/](evidence/), the scripts in [bench/](bench/README.md).
 > training, checks and release record are in `evidence/phase3/20261120-release-0.3.0-prep/`.
 > Deadcast 1.2.8's dynarec ported 2026-11-29 (row 21): Sega Rally 2's race 127% to 177% and Armada 126% to 171%
 > uncapped, SA2 +6%, frames identical in 25 games (`evidence/phase3/20261129-deadcast-1.2.8/`).
+> Fast Depth added 2026-12-08 (rows 22 and 23), an idea of nodosumi's: the GPU's time per frame about halved, and
+> at 960x720 Crazy Taxi from 54 to 92 fps uncapped; off by default (`evidence/phase3/20261208-fast-depth/`).
 > Quitting no longer hangs or crashes now and then (2026-11-30, row 09): the parse thread could start again
 > after the renderer was gone (`evidence/phase3/20261130-parse-exit/`).
 > 0.4.0 was published 2026-11-30: Flycastrophe-pak `6c4ef534` pins `74e60f16`, core `530c23e8`, built without

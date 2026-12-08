@@ -105,9 +105,13 @@ Option<bool> ThreadedRendering(CORE_OPTION_NAME "_threaded_rendering", true);
 Option<bool> ParseThread(CORE_OPTION_NAME "_fcr_parse_thread", true);
 // Flycastrophe: translucent polygons that share no pixel grouped by state (ta_util.cpp); the same picture, on by default
 Option<bool> TranslucentRegroup(CORE_OPTION_NAME "_fcr_translucent_regroup", true);
+// Flycastrophe: the depth from the vertex shader into a float depth buffer (gles.cpp), after nodosumi's
+// fast depth; off by default
+Option<bool> FastDepth(CORE_OPTION_NAME "_fcr_fast_depth", false);
 #else
 Option<bool> ParseThread("", false);
 Option<bool> TranslucentRegroup("", false);
+Option<bool> FastDepth("", false);
 #endif
 Option<bool> VblankPacing(CORE_OPTION_NAME "_vblank_pacing");
 // Flycastrophe: by value ("4" is 4x), not by its position in the list (which made "4" 2x and "2" off)

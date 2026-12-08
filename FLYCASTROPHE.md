@@ -1,7 +1,8 @@
 # Flycastrophe port ledger
 
 What Flycastrophe has taken from [Deadcast](https://github.com/tyrannotorus/emulator-dreamcast-deadcast),
-what it left out, and why. What Flycastrophe is, how fast it is and how to build it:
+what it left out, and why, and the ideas it owes to [nodosumi](https://github.com/cloudwithax/nodosumi).
+What Flycastrophe is, how fast it is and how to build it:
 [README.md](README.md). The plan and the measurements behind each row: [flycastrophe/](flycastrophe/README.md).
 
 ## Keeping up with both upstreams
@@ -12,6 +13,10 @@ what it left out, and why. What Flycastrophe is, how fast it is and how to build
 - **Deadcast** has no shared history with Flycast (its tree is Flycast `1b63c8a` plus its own
   squashed work), so its changes arrive as file diffs. Each port is one pull request, each
   commit names the Deadcast commit it takes from, and this ledger records the outcome.
+- **nodosumi** is not an upstream. It descends from Redream, shares no code with Flycast and is
+  GPL-3.0, so none of its code is copied here. An idea of its that fits is written anew for Flycast's
+  renderer, credited in the code and in this ledger, and measured like any other change
+  ([nodosumi](#nodosumi) below).
 
 ## Ledger
 
@@ -45,6 +50,8 @@ done), **skipped** (will not be taken, with the reason).
 | 19 | Translucent polygons that share no pixel pass each other | none (Flycastrophe's, #32) | `reicast_fcr_translucent_regroup` (on from 0.4.0) | done: on the parse thread, before the translucent index, a polygon joins an earlier one drawn the same way when its screen box is apart from every polygon it passes, so the index merges them; each pixel keeps its polygons in order. Per-Strip sorting and presorted lists, primitive restart only. NFL 2K2's saved play 95% to 107% speed (789 to 555 draws), uncapped Crazy Taxi +4%; frames identical over 28 scenes (`flycastrophe/evidence/phase3/20261119-translucent-regroup/`) |
 | 20 | Code cache 32 MB | none (Flycastrophe's) | none | done: the 10 MB cache never reuses the space of dropped blocks, and SA2 booted from the BIOS filled it in 326 s of attract stages (6.7 MB live, 3.5 MB dropped); emptying it mid-stage recompiled 7,119 blocks in 0.9 s, 20% speed that second. With 32 MB the same run has no reset. The cache sits in `.text`: the core is 23 MB larger on the card, 24 KB larger gzipped. Each reset is now logged with its reason (`flycastrophe/evidence/phase3/20261119-sa2-code-cache/`) |
 | 21 | Dynarec for Windows CE games, pinned cycle counter | `d3fe0ee2`, `cb708ea1` | none (Deadcast has no switch) | ported, without Deadcast's scripted test input: under the MMU the registers pinned, store queue flushes and timer reads inline, a larger dispatch cache and the block list on disk; for every game the cycle counter in w7 and block exits before their out-of-line code. Sega Rally 2's race 127% to 177% uncapped, Armada 126% to 171% (capped, the SH4 thread 77% to 53% and 88% to 61%), SA2 +6%, Crazy Taxi unchanged (renderer); frames identical in 25 games (`flycastrophe/evidence/phase3/20261129-deadcast-1.2.8/`) |
+| 22 | Fast Depth: the depth from the vertex shader, so the GPU drops hidden fragments before it shades them | none in Deadcast; the idea is nodosumi's fast depth (`0d376a8`, its default since `533da19`) | `reicast_fcr_fast_depth` (off) | done, written for Flycast's renderer: Flycast's GLES 3 shaders write `gl_FragDepth` for every fragment, which turns the early depth test off. With the option on, the vertex shader gives 1/w, scaled, as the depth, into a 32-bit float depth buffer with clip space z from 0 to 1 (`glClipControlEXT`, which Mali's g13p0 driver honours without listing `GL_EXT_clip_control`; without the call the option does nothing). nodosumi's own mapping, into 24 bits, is not taken: it made surfaces close together fight (Virtua Tennis 2's ad boards, a band of sky in Power Stone 2). GPU time per frame at 640x480: Crazy Taxi 9.9 to 6.6 ms, SA2 7.5 to 3.9 ms, at the same frame rate (the CPU is the limit there). At 960x720, the Miniloong Pocket 1's own resolution: Crazy Taxi 54 to 92 fps uncapped, SA2 70 to 115; capped, Crazy Taxi 75% to full speed. At 1280x960: 34 to 64 fps and 44 to 111. Over 25 scenes, 729 of 817 sampled frames identical and at most 15 pixels different in the rest, on polygon edges. Not for Naomi 2 or with Native Depth Interpolation (`flycastrophe/evidence/phase3/20261208-fast-depth/`) |
+| 23 | A frame that isn't clipped has its colour cleared | none in Deadcast; after nodosumi's tile-GPU pass (`d9376b6`) | none | done: the background plane covers such a frame, so the clear changes no pixel, and a tile GPU doesn't load the last frame's colour into every tile first. GPU time per frame 2% lower at 640x480 and 3-5% at 960x720 and 1280x960, where it is 3-5% more frames a second; 31,396 paired frames identical over 25 scenes (same folder) |
 
 Since `82b57f2571`: `52cfec5` (Threaded Audio on by default) ported with row 03; `9ffccd7c7f`
 (frame skip always at its most) taken as row 11's default, with the option kept; `b5854cb951`
@@ -60,6 +67,28 @@ Since `a7f9a6b`: `d3fe0ee2` and `cb708ea1` (1.2.8) are row 21. `daaaca5`, `2c7d0
 make row 19 always on there, after a triangle-by-triangle check (an option here, on by default since #42). `a74f88b` is
 Deadcast's build flags (no stack protector, a sample profile; row 21's evidence measures the first).
 The Options pages, bench switches, versions and README have nothing for a libretro core.
+
+### nodosumi
+
+[nodosumi](https://github.com/cloudwithax/nodosumi) by cloudwithax is a Dreamcast emulator for H700
+handhelds that descends from Redream. Reviewed through **`70c5be7`** (1.4.0, 2026-12-08), for what
+its renderer and recompiler do that Flycastrophe doesn't:
+
+- **Taken as ideas:** fast depth (`0d376a8`, `533da19`) is row 22, with a float depth buffer in
+  place of nodosumi's 24-bit mapping. Its tile-GPU pass (`d9376b6`) led to row 23.
+- **Measured, not taken:** discarding depth and stencil after a frame (`d9376b6`) changed nothing
+  measurable on the Miniloong Pocket 1, where both are cleared before the next frame anyway.
+  nodosumi keeps its compiled shader programs on disk and compiles missing ones on a thread; here a
+  new shader costs about 23 ms, a frame or two, and Crazy Taxi's boot compiles 12. Not done yet.
+- **Already here another way:** converting a frame's polygons on a worker thread and uploading
+  vertices at draw time (row 09); CHD read-ahead (row 02b, skipped as too small to matter here),
+  and Flycast's libchdr never rebuilds the ECC nodosumi skips (`ff1d603`); the sound CPU in 1 ms
+  batches (`6b5b77f`), where the AICA has a thread of its own (row 03).
+- **Not looked into further:** an indirect branch's first target guessed and linked inline
+  (`26a99f5`). Flycast's dispatch is a table lookup of four instructions.
+- **Nothing for Flycast:** fixes to Redream's own code (`b48873d`, `8b7f9c2`, `41605ae`, `8fa4651`,
+  `8a744cb`, `e9c774a`, `7782885`), the Android app, and what Flycast has already (rumble, a VMU per
+  game, internal resolution, widescreen), and nodosumi's own tracing tools.
 
 Rows 04, 05, 06, 07 and 13 are interleaved in Deadcast's `rec_arm64.cpp` and depend on each other,
 so they were ported as one unit (Deadcast's files as Deadcast has them, then Flycastrophe's option

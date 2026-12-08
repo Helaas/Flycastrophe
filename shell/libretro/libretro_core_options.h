@@ -205,6 +205,20 @@ struct retro_core_option_v2_definition option_defs_us[] = {
       "enabled",
    },
    {
+      CORE_OPTION_NAME "_fcr_fast_depth",
+      "Fast Depth",
+      NULL,
+      "Works out each polygon's depth at its corners instead of at every pixel, so the graphics chip can drop hidden pixels before it colors them. A third to half of the graphics chip's work per frame on the Miniloong Pocket 1, which lets higher internal resolutions keep full speed. A few pixels on polygon edges can come out different. Needs a graphics driver with a float depth buffer and clip control, and does nothing without one. Not used for Naomi 2 games or with Native Depth Interpolation. Takes effect when the game starts.",
+      NULL,
+      "video",
+      {
+         { "disabled", NULL },
+         { "enabled",  NULL },
+         { NULL, NULL },
+      },
+      "disabled",
+   },
+   {
       CORE_OPTION_NAME "_fcr_fast_fipr",
       "Fast Vector Math",
       NULL,

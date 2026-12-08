@@ -51,6 +51,9 @@ measurements behind each change are in [flycastrophe/evidence](flycastrophe/evid
 - Fewer and cheaper draws: each draw says which vertices it uses, runs of small shadow volumes are a
   single draw, and see-through polygons that share no pixel are drawn together.
 - Fewer GL calls each frame, part of it from FlyCast Fast UMRK.
+- Fast Depth, an option that's off by default: the graphics chip drops hidden pixels before it colors
+  them, a third to half of its work per frame. The idea comes from
+  [nodosumi](https://github.com/cloudwithax/nodosumi).
 - Deadcast's translucent-sorting fixes.
 - Frame skipping when a game falls behind, so it keeps full speed and clean sound.
 
@@ -73,6 +76,12 @@ by default:
 | Auto Skip Frame | Set to Maximum: skips up to two frames in a row while a game is behind. |
 
 The first four take effect the next time you start the game.
+
+**Fast Depth** is off by default. Turn it on if you raise the internal resolution: at 960x720, the
+Miniloong Pocket 1's own resolution, Crazy Taxi goes from 75% of full speed to full speed with it. At
+640x480 it doesn't add frames, but the graphics chip has a third to half less to do. A few pixels on polygon edges can come out different. It needs a graphics driver with a float depth
+buffer and clip control and does nothing without one, isn't used for Naomi 2 games or with Native
+Depth Interpolation, and takes effect the next time you start the game.
 
 Audio DSP and anisotropic filtering are off by default, as in Deadcast. Turn Audio DSP on if a game's
 sound lacks its reverb. Transparency sorting defaults to per-strip, and per-pixel sorting isn't
@@ -126,7 +135,8 @@ how its profile is trained. A profile only fits the commit it was trained on.
 
 ## This repository
 
-- [FLYCASTROPHE.md](FLYCASTROPHE.md): the port ledger, every Deadcast change and its outcome.
+- [FLYCASTROPHE.md](FLYCASTROPHE.md): the port ledger, every Deadcast change and its outcome, and
+  the ideas taken from nodosumi.
 - [flycastrophe/](flycastrophe/README.md): the plan, the measurements behind each change, and the
   bench and device-check scripts.
 - `core/deadcast/`: Deadcast's own new files, as Deadcast names them. Changes to Flycast's own
@@ -138,6 +148,8 @@ how its profile is trained. A profile only fits the commit it was trained on.
 
 Flycast is by flyinghead and its contributors, and grew out of
 [reicast](https://github.com/skmp/reicast-emulator). Deadcast, where most of the speed work comes
-from, is by tyrannotorus. Any mistakes in the port are Flycastrophe's. Flycastrophe is GPL-2.0, like
+from, is by tyrannotorus. Fast Depth is an idea from
+[nodosumi](https://github.com/cloudwithax/nodosumi) by cloudwithax, written anew for Flycast's
+renderer. Any mistakes in the port are Flycastrophe's. Flycastrophe is GPL-2.0, like
 Flycast: see [LICENSE](LICENSE). Flycast's own README, with its builds and documentation, is at
 [flyinghead/flycast](https://github.com/flyinghead/flycast#readme).
