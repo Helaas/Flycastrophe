@@ -2653,11 +2653,12 @@ void retro_set_controller_port_device(unsigned in_port, unsigned device)
 		}
 
 		// To avoid refreshing input descriptors and core options 4 times on boot,
-		// let's do it only when all ports are initialized.
-		if (first_run)
-			for (int type : device_type)
-				if (type == -1)
-					return;
+		// let's do it only when all ports are initialized. A frontend that sets
+		// port 1 alone (a handheld with one player) counts as done once port 1
+		// is set: waiting for the other three left slot A1 empty, so there was
+		// no VMU and games could not save.
+		if (first_run && device_type[0] == -1)
+			return;
 
 		set_input_descriptors();
 
