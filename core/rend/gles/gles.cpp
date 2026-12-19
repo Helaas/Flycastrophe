@@ -1185,7 +1185,9 @@ static void hashFrame(int width, int height)
 			if (pp.texture != nullptr)
 			{
 				mix(pp.texture->uploadedHash);
-				mix(pp.texture->palette_hash);
+				// set for a paletted texture only: in another it is whatever the heap held, which a build with a
+				// different texture class doesn't share
+				mix(pp.texture->IsPaletted() ? pp.texture->palette_hash : 0);
 			}
 			sum += h;
 		}
