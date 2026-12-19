@@ -20,6 +20,7 @@
 #include "sgc_if.h"
 #include "aica.h"
 
+#include <algorithm>
 #include <ctime>
 
 namespace aica
@@ -232,13 +233,17 @@ void termRtc()
 
 static int dma_end_sched(int tag, int cycles, int jitter, void *arg)
 {
-	u32 src = SB_ADSTAR;
-	u32 dst = SB_ADSTAG;
-	u32 len = SB_ADLEN & 0x7FFFFFFF;
+	// Flycastrophe: what the transfer was started with, which Write_SB_ADST checked, not the registers as they are
+	// now: the game may have set up its next one. A state from before the copy moved here has a length of 0 in
+	// SB_ADLEND: its copy was made at the start.
+	u32 src = SB_ADSTARD;
+	u32 dst = SB_ADSTAGD;
+	const u32 len = SB_ADLEND;
 	if (SB_ADDIR == 1)
 		// swap direction
 		std::swap(src, dst);
-	WriteMemBlock_nommu_dma(dst, src, len);
+	if (len != 0)
+		WriteMemBlock_nommu_dma(dst, src, len);
 
 	if (SB_ADLEN & 0x80000000)
 		SB_ADEN = 0;
@@ -411,7 +416,8 @@ static void Write_SB_ADST(u32 addr, u32 data)
 			// Schedule the end of DMA transfer interrupt
 			// 16 bits @ 25 MHz, simul optimum: 11.3 MiB/s, here: 7.95 MiB/s
 			// Real hardware: 5.5 MiB/s
-			const int cycles = len * 24;
+			// Flycastrophe: the scheduler aborts on more than a second, which 8 MB (Naomi's sound RAM) would take
+			const int cycles = (int)std::min<u64>((u64)len * 24, SH4_MAIN_CLOCK);
 			if (cycles <= 512)
 				dma_end_sched(0, 0, 0, nullptr);
 			else
@@ -504,6 +510,13 @@ void sbInit()
 
 void sbReset(bool hard)
 {
+	// Flycastrophe: a transfer under way ends with the copy now, so a reset drops it
+	if (SB_ADST & 1)
+	{
+		SB_ADST = 0;
+		SB_ADSUSP |= 0x10;
+		sh4_sched_request(dma_sched_id, -1);
+	}
 	if (hard) {
 		SB_ADST = 0;
 		SB_G2APRO = 0x7f00;
