@@ -109,7 +109,7 @@ public:
 	//used for palette updates
 	u32 palette_hash;			// Palette hash at time of last update
 	u32 texture_hash;			// xxhash of texture data, used for custom textures
-	// Deadcast: dataHash() at its last upload, and what it was uploaded as
+	// Deadcast: dataHash() of the data it last uploaded, and what it was uploaded as
 	u64 uploadedHash = 0;
 	TextureType uploadedType = TextureType::_565;
 	bool uploadedGpuPalette = false;
@@ -157,7 +157,7 @@ public:
 	}
 
 	void ComputeHash();
-	u64 dataHash();
+	u64 dataHash(const u8 *data);
 	// Deadcast perf: whether a texture's new data is data it had lately (the perf line's "seen before")
 	void noteTextureData(u64 hash, u32 bytes);
 	bool Update();
