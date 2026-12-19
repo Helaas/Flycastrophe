@@ -1,5 +1,5 @@
 # Flycastrophe's own CI: the libretro core cross-built for the Miniloong Pocket 1
-# in the same toolchain image Flycastrophe-pak releases with. The MLP1 is the
+# on Xylem, in the same toolchain image Flycastrophe-pak releases with. The MLP1 is the
 # only target. Upstream's workflows stay in the tree (so merges from
 # flyinghead/flycast stay clean) but are disabled on this fork.
 name: Flycastrophe
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  TOOLCHAIN_IMAGE: ghcr.io/utility-muffin-research-kitchen/mlp1-toolchain@sha256:66aac16fb8b07e663c9b4d66970f272df195a6eba98dfad8286eabbaa617faf9
+  TOOLCHAIN_IMAGE: ghcr.io/utility-muffin-research-kitchen/xylem-toolchain@sha256:060271ce8aa5d90043ed1b753da5c76e459d2fbd28628a4bfa96e0ae7eff40e7
 
 jobs:
   mlp1:
@@ -37,8 +37,8 @@ jobs:
           mkdir -p out
           docker run --rm -v "$PWD":/src -v "$PWD/out":/out -w /src "$TOOLCHAIN_IMAGE" bash -euc '
             git config --global --add safe.directory "*"
-            . /opt/mlp1-toolchain/umrk/mlp1-build-flags.env
-            TC=/opt/mlp1-toolchain/bin/$CROSS_TRIPLE
+            . "$TOOLCHAIN_DIR/umrk/umrk-build-flags.env"
+            TC=$TOOLCHAIN_DIR/bin/$CROSS_TRIPLE
             CC=$TC-gcc CXX=$TC-g++ \
             CFLAGS="$UMRK_MLP1_PROFILE_CFLAGS" CXXFLAGS="$UMRK_MLP1_PROFILE_CXXFLAGS" LDFLAGS="$UMRK_MLP1_PROFILE_LDFLAGS" \
               cmake -S . -B /tmp/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE \
