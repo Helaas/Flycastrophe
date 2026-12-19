@@ -1216,16 +1216,20 @@ static int getGDROMTicks()
 {
 	if (SB_GDST & 1)
 	{
-		if (config::FastGDRomLoad)
-			return 512;
 		u32 len = SB_GDLEN == 0 ? 0x02000000 : SB_GDLEN;
+		int ticks;
 		if (len - SB_GDLEND > 10240)
 			// Large transfers: GD-ROM transfer rate 1.8 MB/s
-			return sh4CyclesForXfer(10240, 1'800'000);
+			ticks = sh4CyclesForXfer(10240, 1'800'000);
 		else
 			// Small transfers: Max G1 bus rate: 50 MHz x 16 bits
 			// ...slowed down to 25 MB/s for wsb2k2
-			return sh4CyclesForXfer(std::min<u32>(10240, len - SB_GDLEND), 25'000'000);
+			ticks = sh4CyclesForXfer(std::min<u32>(10240, len - SB_GDLEND), 25'000'000);
+		// Deadcast: fast loading never slower than the hardware. A flat 512 cycles made a short transfer land late, and
+		// the boot ROM's CD-R loader aborts its last read without waiting for it: those bytes were never written
+		if (config::FastGDRomLoad)
+			ticks = std::min(ticks, 512);
+		return ticks;
 	}
 	else
 		return 0;
