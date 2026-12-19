@@ -619,9 +619,13 @@ bool BaseTextureCacheData::Update()
 	// itself, a write between the two left the GPU with other data than the hash said, and an update back to the
 	// hashed data was then skipped: Marvel vs. Capcom 2's fighters kept wrong tiles.
 	protectVRam();
-	u32 readEnd = mmStartAddress + size;
+	u32 readEnd;
 	if (tcw.ScanOrder && tex->PL32 != nullptr)	// planar: the decoder reads rows of the current stride
-		readEnd = std::max(readEnd, mmStartAddress + (tcw.VQ_Comp ? stride * heightLimit / 4 : stride * heightLimit * tex->bpp / 8));
+		readEnd = mmStartAddress + std::max(size, tcw.VQ_Comp ? stride * heightLimit / 4 : stride * heightLimit * tex->bpp / 8);
+	else
+		// Flycastrophe: the whole texture, not size as constrained above. A twiddled one is read all over, and a paletted
+		// one gets there too: ScanOrder is a bit of its PalSelect.
+		readEnd = mmStartAddress + originalSize;
 	const u8 *const snapBase = texSnapshot(startAddress, readEnd);
 	// the copy's address of a VRAM address of the texture
 	auto snapAt = [snapBase, this](u32 vramAddress) { return snapBase + (vramAddress - startAddress); };
