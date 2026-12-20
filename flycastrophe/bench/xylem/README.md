@@ -15,7 +15,7 @@ Host-side and device-side bench scripts for a Miniloong Pocket 1 running Xylem o
 | `audio.sh`, `audiocmp.py` | Capped runs recorded from a PulseAudio null sink (48 kHz s16 stereo); compares level, balance, dropouts, clicks and the loudness curve, with a second run of the first core as the yardstick. |
 | `batch.sh`, `batch-on-device.sh` | A list of runs played on the unit one after another, detached, and fetched once at the end, so a USB network that drops out only delays the fetch. |
 | `playcheck.sh`, `drive-sr2.txt`, `drive-boot.txt` | Capped full-clock boot runs driven by input loops, saving logs and end screenshots. |
-| `train.sh`, `opts-train.cfg` | PGO training runs with an instrumented core, pulling merged `.gcda` files back. |
+| `train.sh`, `train-batch.sh`, `opts-train.cfg` | PGO training runs with an instrumented core, pulling merged `.gcda` files back. |
 | `stop.sh` | Stops host and device bench processes, restores governors and launcher, removes the lock. |
 
 ## Environment variables

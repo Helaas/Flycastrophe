@@ -13,3 +13,4 @@ f521b93ee7e12309826a6785498e75c1e7cbe72b57da75224ae9d76b01dc3abf  fcr-x10-gd_lib
 fbbad40b9c2c51435889d9aa7d34c3cecc57ea80e32e4d92479817d59752a4a6  fcr-x10-pixh_libretro.so
 6ae30caacc6b3faddf3140622852e220934776d9fbd1b4dacef5c8afe1843c33  fcr-x10-tick_libretro.so
 add58aa22e6a383450b5431977c908f99da6a7060b4e29df8ab7f9fa6d1cefcf  fcr-x10-up_libretro.so
+ade598f4b43d131d50ddfda8f19f5e02d30316fa690e7a0b4b1ba6d89ef23b84  flycastrophe_libretro.so (0081b97c with its profile, as Flycastrophe-pak locks it; x10-pgo in trained-core.txt)

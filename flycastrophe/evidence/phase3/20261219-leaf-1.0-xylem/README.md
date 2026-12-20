@@ -90,10 +90,25 @@ does it, the others and `main` go on. It went in Deadcast to cure a hang in this
 not show here; why it fails here was not looked into. The savestate and picture checks missed it because they start in
 the race.
 
+## The trained core (`trained-core.txt`)
+
+The profile was trained on `0081b97c`, the commit Flycastrophe-pak pins, with the same seven runs as 0.4.0's (354 files, no
+mismatch warnings, the usual 71 missing-profile ones). Three clean builds on one Mac give core `ade598f4`.
+
+| Uncapped, means of 3 rounds | 0.4.0 as released | This code, no profile | This code, trained |
+| --- | ---: | ---: | ---: |
+| Crazy Taxi | 132.6% | 138.8% | **143.0%** (+7.8%) |
+| SA2 | 175.8% | 183.0% | **188.0%** (+6.9%) |
+| Sega Rally 2's race | 163.9% | 166.8% | 166.0% (+1.3%) |
+
+The last row is within the rounds' spread. Capped, Crazy Taxi and SA2 hold full speed as before, Sega Rally 2 boots and
+draws, and Virtua Fighter 4 (NAOMI 2), which no version runs at full speed, averages 94.7% over its first minute against 0.4.0's 89.3%.
+
 ## Not checked
 
 CDI images (row 25's reason), the 2K sports games and Omikron (upstream's reasons for the AICA change: no disc here),
-another unit, the RG DS Plus, long play, battery life.
+another unit, the RG DS Plus, long play, battery life, a match in Marvel vs. Capcom 2, and a frame comparison of the
+trained core.
 
 ## Files
 
