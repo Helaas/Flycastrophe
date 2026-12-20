@@ -1185,7 +1185,9 @@ static void hashFrame(int width, int height)
 			if (pp.texture != nullptr)
 			{
 				mix(pp.texture->uploadedHash);
-				mix(pp.texture->palette_hash);
+				// set for a paletted texture only: in another it is whatever the heap held, which a build with a
+				// different texture class doesn't share
+				mix(pp.texture->IsPaletted() ? pp.texture->palette_hash : 0);
 			}
 			sum += h;
 		}
@@ -1219,6 +1221,24 @@ static void hashFrame(int width, int height)
 	start();
 	mixBytes(pixels.data(), pixels.size());
 	NOTICE_LOG(RENDERER, "Flycastrophe glhash: in %016llx out %016llx", (unsigned long long)input, (unsigned long long)h);
+
+	// FLYCASTROPHE_GLDUMPDIR=<folder> with FLYCASTROPHE_GLDUMPMOD=<n>: every frame whose input hash is a
+	// multiple of n, as <input hash>.raw, so two runs dump the same frames (for a change that may move a
+	// few pixels, which the hashes can only call different)
+	static const char *dumpDir = getenv("FLYCASTROPHE_GLDUMPDIR");
+	static const u64 dumpMod = getenv("FLYCASTROPHE_GLDUMPMOD") != nullptr ? strtoull(getenv("FLYCASTROPHE_GLDUMPMOD"), nullptr, 10) : 0;
+	if (dumpDir != nullptr && dumpMod != 0 && (input >> 8) % dumpMod == 0)
+	{
+		char path[512];
+		snprintf(path, sizeof(path), "%s/%016llx.raw", dumpDir, (unsigned long long)input);
+		FILE *f = fopen(path, "wbx");	// once per frame: not over a file that is there
+		if (f != nullptr)
+		{
+			fprintf(f, "%d %d\n", width, height);
+			fwrite(pixels.data(), 1, pixels.size(), f);
+			fclose(f);
+		}
+	}
 
 	static const char *dump = getenv("FLYCASTROPHE_GLDUMP");
 	if (dump != nullptr && strchr(dump, ':') != nullptr && strtoull(dump, nullptr, 16) == input)
@@ -1367,7 +1387,14 @@ bool OpenGLRenderer::renderFrame(int width, int height)
 	else
 		glcache.ClearColor(0.f, 0.f, 0.f, 0.f);
 
-	if (is_rtt || gl.rendContext->clearFramebuffer)
+	// Flycastrophe, after nodosumi's tile-GPU pass: a frame that isn't clipped is cleared as well. The
+	// background plane covers it, so no pixel changes, and a tile GPU doesn't first load the last frame's
+	// colour into every tile.
+	const Rect clearClip = gl.matrices.getBaseScissor();
+	const bool unclipped = clearClip.origin.x == 0 && clearClip.origin.y == 0
+			&& clearClip.size.x >= (int)gl.rendContext->framebufferWidth
+			&& clearClip.size.y >= (int)gl.rendContext->framebufferHeight;
+	if (is_rtt || gl.rendContext->clearFramebuffer || unclipped)
 		glClear(GL_COLOR_BUFFER_BIT);
 	//move vertex to gpu
 	//Main VBO
@@ -1450,7 +1477,17 @@ void OpenGLRenderer::initVideoRoutingFrameBuffer()
 			&& (gl.videorouting.framebuffer->getWidth() != targetWidth || gl.videorouting.framebuffer->getHeight() != targetHeight))
 			gl.videorouting.framebuffer.reset();
 		if (gl.videorouting.framebuffer == nullptr)
-			gl.videorouting.framebuffer = std::make_unique<GlFramebuffer>(targetWidth, targetHeight, true, true);
+		{
+			// No alpha channel: receivers that blend with alpha must get an opaque frame
+			GLuint texture = glcache.GenTexture();
+			glcache.BindTexture(GL_TEXTURE_2D, texture);
+			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, targetWidth, targetHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+			glcache.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+			glcache.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+			glcache.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+			glcache.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+			gl.videorouting.framebuffer = std::make_unique<GlFramebuffer>(targetWidth, targetHeight, true, texture);
+		}
 	}
 #endif
 }

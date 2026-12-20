@@ -1,7 +1,6 @@
 /*
 	aica interface
-		Handles RTC, Display mode reg && arm reset reg !
-	arm7 is handled on a separate arm plugin now
+		Handles RTC, Display mode reg & arm reset reg
 */
 
 #include "aica_if.h"
@@ -21,6 +20,7 @@
 #include "sgc_if.h"
 #include "aica.h"
 
+#include <algorithm>
 #include <ctime>
 
 namespace aica
@@ -141,6 +141,13 @@ static void ArmSetRST()
 {
 	ARMRST &= 1;
 	arm::enable(ARMRST == 0);
+	if (ARMRST == 1)
+	{
+		// Needed by Omikron - The Nomad Sould to avoid a crash in the initial FMVs.
+		// Cancelling the arm interrupt makes sense but not the DMA one, yet it is the one needed
+		asic_CancelInterrupt(holly_SPU_DMA);
+		asic_CancelInterrupt(holly_SPU_IRQ);
+	}
 }
 
 template<typename T>
@@ -226,21 +233,23 @@ void termRtc()
 
 static int dma_end_sched(int tag, int cycles, int jitter, void *arg)
 {
-	u32 len = SB_ADLEN & 0x7FFFFFFF;
+	// Flycastrophe: what the transfer was started with, which Write_SB_ADST checked, not the registers as they are
+	// now: the game may have set up its next one. A state from before the copy moved here has a length of 0 in
+	// SB_ADLEND: its copy was made at the start.
+	u32 src = SB_ADSTARD;
+	u32 dst = SB_ADSTAGD;
+	const u32 len = SB_ADLEND;
+	if (SB_ADDIR == 1)
+		// swap direction
+		std::swap(src, dst);
+	if (len != 0)
+		WriteMemBlock_nommu_dma(dst, src, len);
 
 	if (SB_ADLEN & 0x80000000)
 		SB_ADEN = 0;
-	else
-		SB_ADEN = 1;
-
-	SB_ADSTAR += len;
-	SB_ADSTAG += len;
 	SB_ADST = 0;	// dma done
-	SB_ADLEN = 0;
-
 	// indicate that dma is not happening, or has been paused
 	SB_ADSUSP |= 0x10;
-
 	asic_RaiseInterrupt(holly_SPU_DMA);
 
 	return 0;
@@ -392,22 +401,23 @@ static void Write_SB_ADST(u32 addr, u32 data)
 			}
 
 			if (SB_ADDIR == 1)
-			{
 				//swap direction
 				std::swap(src, dst);
-				DEBUG_LOG(AICA, "AICA-DMA : SB_ADDIR==1 DMA Read to 0x%X from 0x%X %x bytes", dst, src, SB_ADLEN);
-			}
-			else
-				DEBUG_LOG(AICA, "AICA-DMA : SB_ADDIR==0:DMA Write to 0x%X from 0x%X %x bytes", dst, src, SB_ADLEN);
-
-			WriteMemBlock_nommu_dma(dst, src, len);
+			DEBUG_LOG(AICA, "DMA[DIR=%d] %x -> %x (0x%x bytes, SB_ADLEN[31] %d)", SB_ADDIR, src, dst,
+					len, (SB_ADLEN & 0x80000000) != 0);
 
 			// indicate that dma is in progress
+			SB_ADSTARD = SB_ADSTAR;
+			SB_ADSTAGD = SB_ADSTAG;
+			SB_ADLEND = len;
 			SB_ADST = 1;
 			SB_ADSUSP &= ~0x10;
 
 			// Schedule the end of DMA transfer interrupt
-			int cycles = len * (SH4_MAIN_CLOCK / 2 / G2_BUS_CLOCK);       // 16 bits @ 25 MHz
+			// 16 bits @ 25 MHz, simul optimum: 11.3 MiB/s, here: 7.95 MiB/s
+			// Real hardware: 5.5 MiB/s
+			// Flycastrophe: the scheduler aborts on more than a second, which 8 MB (Naomi's sound RAM) would take
+			const int cycles = (int)std::min<u64>((u64)len * 24, SH4_MAIN_CLOCK);
 			if (cycles <= 512)
 				dma_end_sched(0, 0, 0, nullptr);
 			else
@@ -416,20 +426,15 @@ static void Write_SB_ADST(u32 addr, u32 data)
 	}
 }
 
-static u32 Read_SB_ADST(u32 addr)
+static void Write_SB_ADEN(u32 addr, u32 data)
 {
-	// Le Mans and Looney Tunes sometimes send the same dma transfer twice after checking SB_ADST == 0.
-	// To avoid this, we pretend SB_ADST is still set when there is a pending aica-dma interrupt.
-	// This is only done once.
-	if ((SB_ISTNRM & (1 << (u8)holly_SPU_DMA)) && !(SB_ADST & 2))
+	SB_ADEN = data & 1;
+	if ((data & 1) == 0 && (SB_ADST & 1) == 1)
 	{
-		SB_ADST |= 2;
-		return 1;
-	}
-	else
-	{
-		SB_ADST &= ~2;
-		return SB_ADST;
+		DEBUG_LOG(AICA, "SB_ADEN reset. DMA aborted");
+		SB_ADST = 0;
+		SB_ADSUSP |= 0x10;
+		sh4_sched_request(dma_sched_id, -1);
 	}
 }
 
@@ -475,9 +480,10 @@ void sbInit()
 	// G2-DMA registers
 
 	// AICA
-	hollyRegs.setHandlers<SB_ADST_addr>(Read_SB_ADST, Write_SB_ADST);
+	hollyRegs.setWriteHandler<SB_ADST_addr>(Write_SB_ADST);
 	hollyRegs.setWriteHandler<SB_ADSTAR_addr>(Write_SB_STAR<SB_ADSTAR_addr, holly_AICA_ILLADDR, AICA_TAG>);
 	hollyRegs.setWriteHandler<SB_ADSTAG_addr>(Write_SB_STAG<SB_ADSTAG_addr, holly_AICA_ILLADDR, AICA_TAG>);
+	hollyRegs.setWriteHandler<SB_ADEN_addr>(Write_SB_ADEN);
 
 	// G2 Ext device #1
 	hollyRegs.setWriteHandler<SB_E1ST_addr>(Write_DmaStart<SB_E1EN_addr, SB_E1ST_addr, SB_E1STAR_addr, SB_E1STAG_addr, SB_E1LEN_addr,
@@ -504,6 +510,13 @@ void sbInit()
 
 void sbReset(bool hard)
 {
+	// Flycastrophe: a transfer under way ends with the copy now, so a reset drops it
+	if (SB_ADST & 1)
+	{
+		SB_ADST = 0;
+		SB_ADSUSP |= 0x10;
+		sh4_sched_request(dma_sched_id, -1);
+	}
 	if (hard) {
 		SB_ADST = 0;
 		SB_G2APRO = 0x7f00;

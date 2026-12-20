@@ -82,6 +82,10 @@ is in [evidence/](evidence/), the scripts in [bench/](bench/README.md).
 > after the renderer was gone (`evidence/phase3/20261130-parse-exit/`).
 > 0.4.0 was published 2026-11-30: Flycastrophe-pak `6c4ef534` pins `74e60f16`, core `530c23e8`, built without
 > the stack protector; `evidence/phase3/20261130-release-0.4.0/` has its training, checks and release record.
+> For Leaf 1.0, which runs on Xylem only, tested 2026-12-19/20 on Xylem (`evidence/phase3/20261219-leaf-1.0-xylem/`): taken are
+> upstream `master` through `ec8e7148`, upstream `dev`'s AICA DMA, the colour clear of #44 (about +5% uncapped) and two of
+> Deadcast 1.3.x's fixes. Not taken: Fast Depth (#44), which Xylem's Mali driver can't turn on, and Deadcast's
+> GetTickCount change, which hangs Sega Rally 2 at its Windows CE screen. CI and the pak build with `xylem-toolchain` now.
 > Release bar run 2026-11-08 ([phase3](evidence/phase3/README.md)): with audio on,
 > Flycastrophe holds 60 fps on both games with the lowest frame-time p95 (Leaf's Flycast 58.5/59.9,
 > FlyCast Fast UMRK 35.0/58.2); uncapped Crazy Taxi 71.6 vs 58.9 vs 48.5 (same scene), SA2 91.4 vs

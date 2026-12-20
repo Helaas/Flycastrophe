@@ -15,7 +15,7 @@ what it left out, and why. What Flycastrophe is, how fast it is and how to build
 
 ## Ledger
 
-Deadcast reviewed through **`18788b0`** (2026-11-24).
+Deadcast reviewed through **`0f3a1646`** (1.3.2, 2026-12-18).
 
 Status: **ported** (taken as is), **adapted** (taken with Flycastrophe glue), **pending** (not yet
 done), **skipped** (will not be taken, with the reason).
@@ -45,6 +45,11 @@ done), **skipped** (will not be taken, with the reason).
 | 19 | Translucent polygons that share no pixel pass each other | none (Flycastrophe's, #32) | `reicast_fcr_translucent_regroup` (on from 0.4.0) | done: on the parse thread, before the translucent index, a polygon joins an earlier one drawn the same way when its screen box is apart from every polygon it passes, so the index merges them; each pixel keeps its polygons in order. Per-Strip sorting and presorted lists, primitive restart only. NFL 2K2's saved play 95% to 107% speed (789 to 555 draws), uncapped Crazy Taxi +4%; frames identical over 28 scenes (`flycastrophe/evidence/phase3/20261119-translucent-regroup/`) |
 | 20 | Code cache 32 MB | none (Flycastrophe's) | none | done: the 10 MB cache never reuses the space of dropped blocks, and SA2 booted from the BIOS filled it in 326 s of attract stages (6.7 MB live, 3.5 MB dropped); emptying it mid-stage recompiled 7,119 blocks in 0.9 s, 20% speed that second. With 32 MB the same run has no reset. The cache sits in `.text`: the core is 23 MB larger on the card, 24 KB larger gzipped. Each reset is now logged with its reason (`flycastrophe/evidence/phase3/20261119-sa2-code-cache/`) |
 | 21 | Dynarec for Windows CE games, pinned cycle counter | `d3fe0ee2`, `cb708ea1` | none (Deadcast has no switch) | ported, without Deadcast's scripted test input: under the MMU the registers pinned, store queue flushes and timer reads inline, a larger dispatch cache and the block list on disk; for every game the cycle counter in w7 and block exits before their out-of-line code. Sega Rally 2's race 127% to 177% uncapped, Armada 126% to 171% (capped, the SH4 thread 77% to 53% and 88% to 61%), SA2 +6%, Crazy Taxi unchanged (renderer); frames identical in 25 games (`flycastrophe/evidence/phase3/20261129-deadcast-1.2.8/`) |
+| 22 | Fast Depth | none (nodosumi's idea) | none | not taken: PR #44 stays open. Xylem's Mali driver g29p1 exports `glClipControlEXT`, takes the call without an error and ignores it (a clip z of 0.5 still lands at window depth 0.75; `GL_CLIP_DEPTH_MODE_EXT` reads back `GL_INVALID_ENUM`; `GL_EXT_clip_control` not listed), so the option turns itself off there. Without clip control only the 24-bit mapping is left, which showed wrong pixels (`flycastrophe/evidence/phase3/20261219-leaf-1.0-xylem/`) |
+| 23 | A frame that isn't clipped has its colour cleared | none (after nodosumi's tile-GPU pass, `d9376b6`) | none | done: uncapped on Xylem Crazy Taxi +5.4%, SA2 +5.5% at 640x480, +3.7% and +5.0% at 960x720; the background plane covers such a frame, so the picture is the same (34 scenes). With framebuffer emulation or a very wide picture it may not reach the edge, which then shows the border colour instead of the last frame (same folder) |
+| 24 | A texture's VRAM read once per update | `ada12c89` | none | adapted: no upload worker here, one buffer a thread; the whole of a twiddled texture is copied (Deadcast's copy is short for a paletted one at the end of VRAM) |
+| 25 | Fast GD-ROM loading never slower than the hardware | `e7163f94` | none | ported; for CDI images (Hydro Thunder, Rush 2049 in Deadcast's report); no CDI image tried here |
+| 26 | GetTickCount left to Windows CE's kernel | `054f72c0` | none | skipped: Deadcast did it because Sega Rally 2 (USA) hung after loading, but here the same game hangs at its Windows CE screen with it, and boots and races without it (`flycastrophe/evidence/phase3/20261219-leaf-1.0-xylem/`) |
 
 Since `82b57f2571`: `52cfec5` (Threaded Audio on by default) ported with row 03; `9ffccd7c7f`
 (frame skip always at its most) taken as row 11's default, with the option kept; `b5854cb951`
@@ -60,6 +65,11 @@ Since `a7f9a6b`: `d3fe0ee2` and `cb708ea1` (1.2.8) are row 21. `daaaca5`, `2c7d0
 make row 19 always on there, after a triangle-by-triangle check (an option here, on by default since #42). `a74f88b` is
 Deadcast's build flags (no stack protector, a sample profile; row 21's evidence measures the first).
 The Options pages, bench switches, versions and README have nothing for a libretro core.
+
+Since `18788b0` (1.3.0 to 1.3.2): rows 24 to 26. `38787518` (block lookup by pc bits 1-24 also with
+16 MB of RAM, a "Verify Failed" in `bm_AddBlock`) is in the recompiler and still to do. The H700
+and Vulkan work, per-game shader cache, Change Disc, the Recomp Store's own curl and the test
+drivers have nothing for a libretro core.
 
 Rows 04, 05, 06, 07 and 13 are interleaved in Deadcast's `rec_arm64.cpp` and depend on each other,
 so they were ported as one unit (Deadcast's files as Deadcast has them, then Flycastrophe's option
@@ -86,3 +96,16 @@ Not part of a libretro core: the recomp system, `ui/`, the store, Deadcast's men
 register write (`f8e4afe003`), the SDL audio backend (`b7537ce331`, `399d2f674f`), netplay and
 link cable (`395653a2a1`, `821fd559d8`, `8e68988667`), forced NTSC/VGA, `fc84aa2d87`,
 `56d273596c`, `82b57f2571` (per-game settings in Deadcast's menu).
+
+### Upstream Flycast
+
+`main` merged `upstream/master` through `ec8e7148` (2026-12-19). What reaches this core: GL texture
+storage recreated when size or format changes (#2604); RTT copy to VRAM for Pia Carrott 2 and
+Shinki Sekai Evolution; `reios` `readSectors` size; Vblank Pacing with threaded rendering (an
+option that is off); decrypted Naomi carts.
+
+From `upstream/dev`, only the AICA G2 DMA commits `cd89ae96`, `98ceceed`, `63e7d91a` and `1b3dd222`
+were taken (transfer rate 50 to 7.9 MiB/s, copy at the end of the transfer, abort through
+`SB_ADEN`; upstream issue #2525). Flycastrophe adds its own fixes on top: the copy uses the values
+the transfer was started with, its time is capped at the scheduler's one second (8 MB would abort),
+and a reset drops it.
