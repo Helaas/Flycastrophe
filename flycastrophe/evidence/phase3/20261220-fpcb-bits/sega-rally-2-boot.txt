@@ -1,0 +1,42 @@
+== base: temp_start=57777 throttled=0 below_clock_ms=0 gpu_busy_pct=24.54 temp_end=62777 cpu_khz=1800000 gpu_hz=800000000 exit=0 result=ok 
+   1 [libretro INFO] [SH4] Enabling Full MMU support
+perf    5.0 s: vblank 59.97/s 100.0% lag -11.3 ms | rendered 59.97/s
+perf   10.0 s: vblank 56.70/s  94.5% lag -50.0 ms | rendered 48.88/s
+perf   15.3 s: vblank 20.02/s  33.4% lag 49.0 ms | rendered  0.00/s
+perf   20.3 s: vblank 58.92/s  98.3% lag -45.1 ms | rendered 59.90/s
+perf   25.3 s: vblank 59.91/s  99.9% lag -50.0 ms | rendered 59.91/s
+perf   30.4 s: vblank 59.90/s  99.9% lag -50.0 ms | rendered 59.90/s
+perf   35.4 s: vblank 59.95/s 100.0% lag -49.7 ms | rendered 59.95/s
+perf   40.5 s: vblank 60.03/s 100.1% lag -49.3 ms | rendered 60.03/s
+perf   45.6 s: vblank 60.03/s 100.1% lag -50.0 ms | rendered 60.03/s
+perf   50.6 s: vblank 103.66/s 172.9% lag -50.0 ms | rendered  0.00/s
+perf   55.7 s: vblank 59.94/s 100.0% lag -49.9 ms | rendered 59.94/s
+perf   60.7 s: vblank 59.28/s  98.9% lag -49.3 ms | rendered 59.28/s
+perf   65.8 s: vblank 57.46/s  95.9% lag -29.8 ms | rendered 52.50/s
+perf   70.9 s: vblank 56.45/s  94.2% lag -20.8 ms | rendered 57.43/s
+perf   76.0 s: vblank 59.94/s 100.0% lag -50.0 ms | rendered 29.97/s
+perf   81.0 s: vblank 59.89/s  99.9% lag -50.0 ms | rendered 59.89/s
+perf   86.1 s: vblank 55.80/s  93.1% lag  4.6 ms | rendered 56.80/s
+perf   91.1 s: vblank 58.69/s  97.9% lag -50.0 ms | rendered 59.68/s
+perf   96.2 s: vblank 55.47/s  92.5% lag -1.1 ms | rendered 55.47/s
+== new: temp_start=60000 throttled=0 below_clock_ms=0 gpu_busy_pct=24.58 temp_end=63888 cpu_khz=1800000 gpu_hz=800000000 exit=0 result=ok 
+   1 [libretro INFO] [SH4] Enabling Full MMU support
+perf    5.0 s: vblank 59.96/s 100.0% lag -14.1 ms | rendered 59.96/s
+perf   10.0 s: vblank 57.25/s  95.5% lag -45.2 ms | rendered 48.37/s
+perf   15.3 s: vblank 20.77/s  34.7% lag 49.0 ms | rendered  0.00/s
+perf   20.3 s: vblank 59.98/s 100.1% lag -50.0 ms | rendered 59.98/s
+perf   25.4 s: vblank 60.00/s 100.1% lag -50.0 ms | rendered 60.00/s
+perf   30.5 s: vblank 61.54/s 102.7% lag -50.0 ms | rendered 60.55/s
+perf   35.5 s: vblank 59.98/s 100.1% lag -49.7 ms | rendered 59.98/s
+perf   40.5 s: vblank 59.94/s 100.0% lag -49.9 ms | rendered 59.94/s
+perf   45.5 s: vblank 60.01/s 100.1% lag -50.0 ms | rendered 60.01/s
+perf   50.7 s: vblank 139.51/s 232.7% lag -50.0 ms | rendered  0.00/s
+perf   55.7 s: vblank 59.97/s 100.0% lag -49.9 ms | rendered 59.97/s
+perf   60.8 s: vblank 58.71/s  97.9% lag -48.0 ms | rendered 59.70/s
+perf   65.9 s: vblank 58.50/s  97.6% lag -26.2 ms | rendered 58.50/s
+perf   70.9 s: vblank 57.92/s  96.6% lag -32.6 ms | rendered 57.92/s
+perf   75.9 s: vblank 59.93/s 100.0% lag -50.0 ms | rendered 29.96/s
+perf   81.0 s: vblank 60.11/s 100.3% lag -48.9 ms | rendered 60.11/s
+perf   86.1 s: vblank 55.39/s  92.4% lag -18.2 ms | rendered 56.37/s
+perf   91.1 s: vblank 61.40/s 102.4% lag -50.0 ms | rendered 60.41/s
+perf   96.2 s: vblank 56.07/s  93.5% lag -50.0 ms | rendered 56.07/s

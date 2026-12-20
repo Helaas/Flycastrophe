@@ -50,6 +50,7 @@ done), **skipped** (will not be taken, with the reason).
 | 24 | A texture's VRAM read once per update | `ada12c89` | none | adapted: no upload worker here, one buffer a thread; the whole of a twiddled texture is copied (Deadcast's copy is short for a paletted one at the end of VRAM) |
 | 25 | Fast GD-ROM loading never slower than the hardware | `e7163f94` | none | ported; for CDI images (Hydro Thunder, Rush 2049 in Deadcast's report); no CDI image tried here |
 | 26 | GetTickCount left to Windows CE's kernel | `054f72c0` | none | skipped: Deadcast did it because Sega Rally 2 (USA) hung after loading, but here the same game hangs at its Windows CE screen with it, and boots and races without it (`flycastrophe/evidence/phase3/20261219-leaf-1.0-xylem/`) |
+| 27 | Block lookup by a pc's bits 1-24 also with 16 MB of RAM | `38787518` | none | ported: `fpcb` is indexed by bits 1-24, but the arm64 dispatchers looked a 16 MB machine's pc up by bits 1-23, so code in RAM's `0x8D`/`0x8F` mirrors was compiled again over itself (`Verify Failed` in `bm_AddBlock`) (`flycastrophe/evidence/phase3/20261220-fpcb-bits/`) |
 
 Since `82b57f2571`: `52cfec5` (Threaded Audio on by default) ported with row 03; `9ffccd7c7f`
 (frame skip always at its most) taken as row 11's default, with the option kept; `b5854cb951`
@@ -66,10 +67,8 @@ make row 19 always on there, after a triangle-by-triangle check (an option here,
 Deadcast's build flags (no stack protector, a sample profile; row 21's evidence measures the first).
 The Options pages, bench switches, versions and README have nothing for a libretro core.
 
-Since `18788b0` (1.3.0 to 1.3.2): rows 24 to 26. `38787518` (block lookup by pc bits 1-24 also with
-16 MB of RAM, a "Verify Failed" in `bm_AddBlock`) is in the recompiler and still to do. The H700
-and Vulkan work, per-game shader cache, Change Disc, the Recomp Store's own curl and the test
-drivers have nothing for a libretro core.
+Since `18788b0` (1.3.0 to 1.3.2): rows 24 to 27. The H700 and Vulkan work, per-game shader cache,
+Change Disc, the Recomp Store's own curl and the test drivers have nothing for a libretro core.
 
 Rows 04, 05, 06, 07 and 13 are interleaved in Deadcast's `rec_arm64.cpp` and depend on each other,
 so they were ported as one unit (Deadcast's files as Deadcast has them, then Flycastrophe's option
