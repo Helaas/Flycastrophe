@@ -1,0 +1,109 @@
+== frames paired by input hash (picture3.sh): main + hash fix against x10-pixh2, then against x10-cand2
+23:41:09 ct-play: frames 836 and 899, 836 different frames in both: 836 identical, 0 differ; errors 0 | cand: frames 836 and 1030, 836 different frames in both: 836 identical, 0 differ; errors 0
+23:42:28 sa2-play: frames 1025 and 1062, 1025 different frames in both: 1025 identical, 0 differ; errors 0 | cand: frames 1025 and 1207, 1025 different frames in both: 1025 identical, 0 differ; errors 0
+23:44:47 sa2-intro: frames 2213 and 2308, 2211 different frames in both: 2211 identical, 0 differ; errors 0 | cand: frames 2213 and 2415, 2211 different frames in both: 2211 identical, 0 differ; errors 0
+23:46:06 sr2-race: frames 1354 and 1379, 1354 different frames in both: 1354 identical, 0 differ; errors 0 | cand: frames 1354 and 1536, 1354 different frames in both: 1354 identical, 0 differ; errors 0
+23:47:26 spiderman: frames 1471 and 1499, 1471 different frames in both: 1471 identical, 0 differ; errors 0 | cand: frames 1471 and 1726, 1471 different frames in both: 1471 identical, 0 differ; errors 0
+23:48:46 ecco: frames 734 and 744, 483 different frames in both: 483 identical, 0 differ; errors 0 | cand: frames 734 and 842, 591 different frames in both: 591 identical, 0 differ; errors 0
+23:50:07 sonicadv: frames 818 and 841, 818 different frames in both: 818 identical, 0 differ; errors 0 | cand: frames 818 and 960, 818 different frames in both: 818 identical, 0 differ; errors 0
+23:52:24 doa2: frames 6279 and 6566, 487 different frames in both: 487 identical, 0 differ; errors 0 | cand: frames 6279 and 6630, 487 different frames in both: 487 identical, 0 differ; errors 0
+23:54:46 powerstone: frames 4307 and 4383, 3820 different frames in both: 3820 identical, 0 differ; errors 0 | cand: frames 4307 and 4534, 3820 different frames in both: 3820 identical, 0 differ; errors 0
+23:58:07 looney: frames 3885 and 3949, 1266 different frames in both: 1266 identical, 0 differ; errors 0 | cand: frames 3885 and 4038, 1637 different frames in both: 1637 identical, 0 differ; errors 0
+00:01:27 mvc2: frames 7250 and 7406, 427 different frames in both: 427 identical, 0 differ; errors 0 | cand: frames 7250 and 7548, 427 different frames in both: 427 identical, 0 differ; errors 0
+00:03:48 soulcalibur: frames 4985 and 5218, 4857 different frames in both: 4857 identical, 0 differ; errors 0 | cand: frames 4985 and 5409, 4857 different frames in both: 4857 identical, 0 differ; errors 0
+00:06:10 powerstone2: frames 3967 and 4088, 3402 different frames in both: 3402 identical, 0 differ; errors 0 | cand: frames 3967 and 4250, 3402 different frames in both: 3402 identical, 0 differ; errors 0
+00:09:21 virtuatennis2: frames 3028 and 3156, 2099 different frames in both, 2099 of them reproduced by a second run of the first build (0 not): 2098 identical, 1 differ; errors 0 | cand: frames 3028 and 3317, 2099 different frames in both: 2098 identical, 1 differ; errors 0
+00:11:42 jetsetradio: frames 2077 and 2138, 564 different frames in both: 564 identical, 0 differ; errors 0 | cand: frames 2077 and 2199, 564 different frames in both: 564 identical, 0 differ; errors 0
+00:14:02 crazytaxi2: frames 4184 and 4308, 432 different frames in both: 432 identical, 0 differ; errors 0 | cand: frames 4184 and 4420, 432 different frames in both: 432 identical, 0 differ; errors 0
+00:16:26 rayman2: frames 2577 and 2658, 2449 different frames in both: 2449 identical, 0 differ; errors 0 | cand: frames 2577 and 2842, 2449 different frames in both: 2449 identical, 0 differ; errors 0
+00:18:45 ikaruga: frames 4244 and 4424, 415 different frames in both: 415 identical, 0 differ; errors 0 | cand: frames 4244 and 4471, 415 different frames in both: 415 identical, 0 differ; errors 0
+00:21:07 toycommander: frames 1764 and 1783, 1616 different frames in both: 1616 identical, 0 differ; errors 0 | cand: frames 1764 and 1782, 1616 different frames in both: 1616 identical, 0 differ; errors 0
+00:22:31 techromancer: frames 891 and 989, 891 different frames in both: 891 identical, 0 differ; errors 0 | cand: frames 891 and 1132, 891 different frames in both: 891 identical, 0 differ; errors 0
+00:24:52 projectjustice: frames 3640 and 3796, 419 different frames in both: 419 identical, 0 differ; errors 0 | cand: frames 3640 and 3858, 419 different frames in both: 419 identical, 0 differ; errors 0
+00:27:14 dynamitecop: frames 3271 and 3405, 422 different frames in both: 422 identical, 0 differ; errors 0 | cand: frames 3271 and 3598, 422 different frames in both: 422 identical, 0 differ; errors 0
+00:29:34 rez: frames 4043 and 4177, 415 different frames in both: 415 identical, 0 differ; errors 0 | cand: frames 4043 and 4217, 415 different frames in both: 415 identical, 0 differ; errors 0
+00:31:54 grandia2: frames 4816 and 5008, 800 different frames in both: 800 identical, 0 differ; errors 0 | cand: frames 4816 and 5114, 800 different frames in both: 800 identical, 0 differ; errors 0
+00:34:15 daytona: frames 5111 and 5285, 596 different frames in both: 596 identical, 0 differ; errors 0 | cand: frames 5111 and 5395, 596 different frames in both: 596 identical, 0 differ; errors 0
+00:36:38 vf3tb: frames 2464 and 2512, 1467 different frames in both: 1467 identical, 0 differ; errors 0 | cand: frames 2464 and 2660, 1467 different frames in both: 1467 identical, 0 differ; errors 0
+00:38:01 pso2: frames 764 and 795, 764 different frames in both: 764 identical, 0 differ; errors 0 | cand: frames 764 and 880, 764 different frames in both: 764 identical, 0 differ; errors 0
+00:40:29 doa2m: frames 3390 and 3416, 2521 different frames in both: 2521 identical, 0 differ; errors 0 | cand: frames 3390 and 3420, 2521 different frames in both: 2521 identical, 0 differ; errors 0
+00:42:56 vs2_2k: frames 1826 and 1875, 334 different frames in both: 334 identical, 0 differ; errors 0 | cand: frames 1826 and 1949, 336 different frames in both: 336 identical, 0 differ; errors 0
+00:45:23 capsnk: frames 3055 and 3111, 2091 different frames in both: 2091 identical, 0 differ; errors 0 | cand: frames 3055 and 3186, 2032 different frames in both: 2032 identical, 0 differ; errors 0
+00:48:52 vf4cart: frames 2052 and 2093, 1302 different frames in both: 1302 identical, 0 differ; errors 0 | cand: frames 2052 and 2141, 1302 different frames in both: 1302 identical, 0 differ; errors 0
+00:51:18 dolphin: frames 2237 and 2582, 2073 different frames in both: 2073 identical, 0 differ; errors 0 | cand: frames 2237 and 2687, 2073 different frames in both: 2073 identical, 0 differ; errors 0
+00:53:45 fotns: frames 2802 and 3292, 1440 different frames in both: 1440 identical, 0 differ; errors 0 | cand: frames 2802 and 3423, 1440 different frames in both: 1440 identical, 0 differ; errors 0
+00:56:16 mslug6: frames 2097 and 2330, 638 different frames in both: 638 identical, 0 differ; errors 0 | cand: frames 2097 and 2400, 638 different frames in both: 638 identical, 0 differ; errors 0
+
+== the same runs in drawing order (seqcmp.py)
+ct-play new: frames 836 and 899, aligned at +0: 836 compared, 836 distinct pictures, 836 identical, 0 differ (first at None); inputs agree on 836
+ct-play cand: frames 836 and 1030, aligned at +0: 836 compared, 836 distinct pictures, 836 identical, 0 differ (first at None); inputs agree on 836
+sa2-play new: frames 1025 and 1062, aligned at +0: 1025 compared, 1025 distinct pictures, 1025 identical, 0 differ (first at None); inputs agree on 1025
+sa2-play cand: frames 1025 and 1207, aligned at +0: 1025 compared, 1025 distinct pictures, 1025 identical, 0 differ (first at None); inputs agree on 1025
+sa2-intro new: frames 2213 and 2308, aligned at +0: 2213 compared, 2210 distinct pictures, 2213 identical, 0 differ (first at None); inputs agree on 2213
+sa2-intro cand: frames 2213 and 2415, aligned at +0: 2213 compared, 2210 distinct pictures, 2213 identical, 0 differ (first at None); inputs agree on 2213
+sr2-race new: frames 1354 and 1379, aligned at +0: 1354 compared, 1319 distinct pictures, 1354 identical, 0 differ (first at None); inputs agree on 1354
+sr2-race cand: frames 1354 and 1536, aligned at +0: 1354 compared, 1319 distinct pictures, 1354 identical, 0 differ (first at None); inputs agree on 1354
+spiderman new: frames 1471 and 1499, aligned at +0: 1471 compared, 1471 distinct pictures, 1471 identical, 0 differ (first at None); inputs agree on 1471
+spiderman cand: frames 1471 and 1726, aligned at +0: 1471 compared, 1471 distinct pictures, 1471 identical, 0 differ (first at None); inputs agree on 1471
+ecco new: frames 734 and 744, aligned at +0: 734 compared, 734 distinct pictures, 586 identical, 148 differ (first at 14); inputs agree on 483
+ecco cand: frames 734 and 842, aligned at +0: 734 compared, 734 distinct pictures, 594 identical, 140 differ (first at 168); inputs agree on 591
+sonicadv new: frames 818 and 841, aligned at +0: 818 compared, 814 distinct pictures, 818 identical, 0 differ (first at None); inputs agree on 818
+sonicadv cand: frames 818 and 960, aligned at +0: 818 compared, 814 distinct pictures, 818 identical, 0 differ (first at None); inputs agree on 818
+doa2 new: frames 6279 and 6566, aligned at +0: 6279 compared, 460 distinct pictures, 6279 identical, 0 differ (first at None); inputs agree on 6279
+doa2 cand: frames 6279 and 6630, aligned at +0: 6279 compared, 460 distinct pictures, 6279 identical, 0 differ (first at None); inputs agree on 6279
+powerstone new: frames 4307 and 4383, aligned at +0: 4307 compared, 3702 distinct pictures, 4307 identical, 0 differ (first at None); inputs agree on 4307
+powerstone cand: frames 4307 and 4534, aligned at +0: 4307 compared, 3702 distinct pictures, 4307 identical, 0 differ (first at None); inputs agree on 4307
+looney new: frames 3885 and 3949, aligned at +0: 3885 compared, 2067 distinct pictures, 3010 identical, 875 differ (first at 570); inputs agree on 2837
+looney cand: frames 3885 and 4038, aligned at +0: 3885 compared, 2067 distinct pictures, 3354 identical, 531 differ (first at 2050); inputs agree on 3270
+mvc2 new: frames 7250 and 7406, aligned at +0: 7250 compared, 401 distinct pictures, 7250 identical, 0 differ (first at None); inputs agree on 7250
+mvc2 cand: frames 7250 and 7548, aligned at +0: 7250 compared, 401 distinct pictures, 7250 identical, 0 differ (first at None); inputs agree on 7250
+soulcalibur new: frames 4985 and 5218, aligned at +0: 4985 compared, 4733 distinct pictures, 4985 identical, 0 differ (first at None); inputs agree on 4985
+soulcalibur cand: frames 4985 and 5409, aligned at +0: 4985 compared, 4733 distinct pictures, 4985 identical, 0 differ (first at None); inputs agree on 4985
+powerstone2 new: frames 3967 and 4088, aligned at +0: 3967 compared, 2894 distinct pictures, 3967 identical, 0 differ (first at None); inputs agree on 3967
+powerstone2 cand: frames 3967 and 4250, aligned at +0: 3967 compared, 2894 distinct pictures, 3967 identical, 0 differ (first at None); inputs agree on 3967
+virtuatennis2 new: frames 3028 and 3156, aligned at +0: 3028 compared, 2041 distinct pictures, 3028 identical, 0 differ (first at None); inputs agree on 3028
+virtuatennis2 cand: frames 3028 and 3317, aligned at +0: 3028 compared, 2041 distinct pictures, 3028 identical, 0 differ (first at None); inputs agree on 3028
+jetsetradio new: frames 2077 and 2138, aligned at +0: 2077 compared, 1190 distinct pictures, 1440 identical, 637 differ (first at 1422); inputs agree on 1422
+jetsetradio cand: frames 2077 and 2199, aligned at +0: 2077 compared, 1190 distinct pictures, 1442 identical, 635 differ (first at 1422); inputs agree on 1422
+crazytaxi2 new: frames 4184 and 4308, aligned at +0: 4184 compared, 407 distinct pictures, 4184 identical, 0 differ (first at None); inputs agree on 4184
+crazytaxi2 cand: frames 4184 and 4420, aligned at +0: 4184 compared, 407 distinct pictures, 4184 identical, 0 differ (first at None); inputs agree on 4184
+rayman2 new: frames 2577 and 2658, aligned at +0: 2577 compared, 2424 distinct pictures, 2577 identical, 0 differ (first at None); inputs agree on 2577
+rayman2 cand: frames 2577 and 2842, aligned at +0: 2577 compared, 2424 distinct pictures, 2577 identical, 0 differ (first at None); inputs agree on 2577
+ikaruga new: frames 4244 and 4424, aligned at +0: 4244 compared, 392 distinct pictures, 543 identical, 3701 differ (first at 543); inputs agree on 543
+ikaruga cand: frames 4244 and 4471, aligned at +0: 4244 compared, 392 distinct pictures, 543 identical, 3701 differ (first at 543); inputs agree on 543
+toycommander new: frames 1764 and 1783, aligned at +0: 1764 compared, 1584 distinct pictures, 1764 identical, 0 differ (first at None); inputs agree on 1764
+toycommander cand: frames 1764 and 1782, aligned at +0: 1764 compared, 1584 distinct pictures, 1764 identical, 0 differ (first at None); inputs agree on 1764
+techromancer new: frames 891 and 989, aligned at +0: 891 compared, 891 distinct pictures, 891 identical, 0 differ (first at None); inputs agree on 891
+techromancer cand: frames 891 and 1132, aligned at +0: 891 compared, 891 distinct pictures, 891 identical, 0 differ (first at None); inputs agree on 891
+projectjustice new: frames 3640 and 3796, aligned at +0: 3640 compared, 392 distinct pictures, 3640 identical, 0 differ (first at None); inputs agree on 3640
+projectjustice cand: frames 3640 and 3858, aligned at +0: 3640 compared, 392 distinct pictures, 3640 identical, 0 differ (first at None); inputs agree on 3640
+dynamitecop new: frames 3271 and 3405, aligned at +0: 3271 compared, 396 distinct pictures, 3271 identical, 0 differ (first at None); inputs agree on 3271
+dynamitecop cand: frames 3271 and 3598, aligned at +0: 3271 compared, 396 distinct pictures, 3271 identical, 0 differ (first at None); inputs agree on 3271
+rez new: frames 4043 and 4177, aligned at +0: 4043 compared, 392 distinct pictures, 589 identical, 3454 differ (first at 589); inputs agree on 589
+rez cand: frames 4043 and 4217, aligned at +0: 4043 compared, 392 distinct pictures, 589 identical, 3454 differ (first at 589); inputs agree on 589
+grandia2 new: frames 4816 and 5008, aligned at +0: 4816 compared, 606 distinct pictures, 4816 identical, 0 differ (first at None); inputs agree on 4816
+grandia2 cand: frames 4816 and 5114, aligned at +0: 4816 compared, 606 distinct pictures, 4816 identical, 0 differ (first at None); inputs agree on 4816
+daytona new: frames 5111 and 5285, aligned at +0: 5111 compared, 494 distinct pictures, 5111 identical, 0 differ (first at None); inputs agree on 5111
+daytona cand: frames 5111 and 5395, aligned at +0: 5111 compared, 494 distinct pictures, 5111 identical, 0 differ (first at None); inputs agree on 5111
+vf3tb new: frames 2464 and 2512, aligned at +0: 2464 compared, 1422 distinct pictures, 2463 identical, 1 differ (first at 548); inputs agree on 2463
+vf3tb cand: frames 2464 and 2660, aligned at +0: 2464 compared, 1422 distinct pictures, 2463 identical, 1 differ (first at 548); inputs agree on 2463
+pso2 new: frames 764 and 795, aligned at +0: 764 compared, 764 distinct pictures, 764 identical, 0 differ (first at None); inputs agree on 764
+pso2 cand: frames 764 and 880, aligned at +0: 764 compared, 764 distinct pictures, 764 identical, 0 differ (first at None); inputs agree on 764
+doa2m new: frames 3390 and 3416, aligned at +0: 3390 compared, 3022 distinct pictures, 2879 identical, 511 differ (first at 2811); inputs agree on 2838
+doa2m cand: frames 3390 and 3420, aligned at +0: 3390 compared, 3022 distinct pictures, 2878 identical, 512 differ (first at 2811); inputs agree on 2838
+vs2_2k new: frames 1826 and 1875, aligned at +0: 1826 compared, 1020 distinct pictures, 882 identical, 944 differ (first at 406); inputs agree on 832
+vs2_2k cand: frames 1826 and 1949, aligned at +0: 1826 compared, 1020 distinct pictures, 928 identical, 898 differ (first at 406); inputs agree on 875
+capsnk new: frames 3055 and 3111, aligned at +0: 3055 compared, 2002 distinct pictures, 3038 identical, 17 differ (first at 2517); inputs agree on 3038
+capsnk cand: frames 3055 and 3186, aligned at +0: 3055 compared, 2002 distinct pictures, 2980 identical, 75 differ (first at 2507); inputs agree on 2979
+vf4cart new: frames 2052 and 2093, aligned at +0: 2052 compared, 1171 distinct pictures, 2052 identical, 0 differ (first at None); inputs agree on 2052
+vf4cart cand: frames 2052 and 2141, aligned at +0: 2052 compared, 1171 distinct pictures, 2052 identical, 0 differ (first at None); inputs agree on 2052
+dolphin new: frames 2237 and 2582, aligned at +0: 2237 compared, 2072 distinct pictures, 2237 identical, 0 differ (first at None); inputs agree on 2237
+dolphin cand: frames 2237 and 2687, aligned at +0: 2237 compared, 2072 distinct pictures, 2237 identical, 0 differ (first at None); inputs agree on 2237
+fotns new: frames 2802 and 3292, aligned at -1: 2801 compared, 1407 distinct pictures, 2801 identical, 0 differ (first at None); inputs agree on 2801
+fotns cand: frames 2802 and 3423, aligned at -1: 2801 compared, 1407 distinct pictures, 2801 identical, 0 differ (first at None); inputs agree on 2801
+mslug6 new: frames 2097 and 2330, aligned at +0: 2097 compared, 612 distinct pictures, 2097 identical, 0 differ (first at None); inputs agree on 2095
+mslug6 cand: frames 2097 and 2400, aligned at +0: 2097 compared, 612 distinct pictures, 2097 identical, 0 differ (first at None); inputs agree on 2095
+
+== Ikaruga and Rez, main again with the save in place, against x10-cand2, in drawing order
+ikaruga: frames 4289 and 4471, aligned at +0: 4289 compared, 392 distinct pictures, 4289 identical, 0 differ (first at None); inputs agree on 4289
+rez: frames 4055 and 4217, aligned at +0: 4055 compared, 391 distinct pictures, 4055 identical, 0 differ (first at None); inputs agree on 4055

@@ -1,0 +1,7 @@
+Sega Rally 2 (USA) booted from the BIOS with the input loop drive-sr2.txt, capped, 45 s: seconds after the 20th in which the core drew frames
+tick:	drawing in        0 of       31 s after the 20th
+gd:	drawing in       29 of       31 s after the 20th
+aica:	drawing in       29 of       30 s after the 20th
+pixh2:	drawing in       29 of       31 s after the 20th
+main:	drawing in       29 of       30 s after the 20th
+cand2:	drawing in        0 of       30 s after the 20th

@@ -1,0 +1,6 @@
+# Boot runs: Start and A to get past save prompts and title screens into attract or play
+sleep 6
+START 150
+sleep 2
+A 150
+sleep 6

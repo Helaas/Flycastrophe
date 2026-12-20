@@ -1,0 +1,1 @@
+[libretro INFO] [RENDERER] Flycastrophe Fast Depth: off, the driver refused glClipControlEXT

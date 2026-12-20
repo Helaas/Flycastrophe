@@ -1,0 +1,15 @@
+looney     x10-main          87.0 s  level  -23.6 dB  L-R  +0.5 dB (last third  -0.2)  dropouts   7 (4202.3 ms)  clicks    4  
+looney     x10-main+again    87.3 s  level  -23.6 dB  L-R  +0.5 dB (last third  -0.2)  dropouts   7 (4623.7 ms)  clicks    3  alike 0.969 at +0.00 s
+looney     x10-cand2         87.0 s  level  -23.7 dB  L-R  +0.5 dB (last third  -0.0)  dropouts   9 (4207.1 ms)  clicks    6  alike 0.979 at +0.00 s
+ecco       x10-main          47.3 s  level  -18.2 dB  L-R  -1.4 dB (last third  -1.5)  dropouts   1 ( 428.5 ms)  clicks    2  
+ecco       x10-main+again    47.3 s  level  -18.2 dB  L-R  -1.4 dB (last third  -1.5)  dropouts   1 (  51.1 ms)  clicks    2  alike 0.896 at +0.04 s
+ecco       x10-cand2         47.3 s  level  -18.2 dB  L-R  -1.4 dB (last third  -1.5)  dropouts   1 (   5.3 ms)  clicks    2  alike 0.911 at +0.04 s
+sa2        x10-main          37.4 s  level  -12.3 dB  L-R  +0.3 dB (last third  -0.0)  dropouts   2 ( 121.4 ms)  clicks    2  
+sa2        x10-main+again    37.4 s  level  -12.3 dB  L-R  +0.3 dB (last third  -0.0)  dropouts   3 ( 135.3 ms)  clicks    3  alike 0.980 at +0.00 s
+sa2        x10-cand2         37.7 s  level  -12.3 dB  L-R  +0.3 dB (last third  +0.0)  dropouts   3 ( 128.7 ms)  clicks    3  alike 0.928 at -0.02 s
+spiderman  x10-main          37.5 s  level  -30.8 dB  L-R  -2.3 dB (last third  -2.3)  dropouts   0 (   0.0 ms)  clicks    0  
+spiderman  x10-main+again    37.5 s  level  -30.8 dB  L-R  -2.3 dB (last third  -2.3)  dropouts   0 (   0.0 ms)  clicks    0  alike 0.986 at +0.04 s
+spiderman  x10-cand2         37.6 s  level  -30.8 dB  L-R  -2.3 dB (last third  -2.3)  dropouts   0 (   0.0 ms)  clicks    0  alike 0.966 at +0.10 s
+dolphin    x10-main          68.3 s  level  -16.0 dB  L-R  +0.0 dB (last third  +0.0)  dropouts  11 ( 623.9 ms)  clicks   12  
+dolphin    x10-main+again    68.0 s  level  -16.0 dB  L-R  +0.0 dB (last third  +0.0)  dropouts   9 ( 579.6 ms)  clicks    8  alike 0.957 at +0.10 s
+dolphin    x10-cand2         67.8 s  level  -15.9 dB  L-R  +0.0 dB (last third  +0.0)  dropouts   8 ( 445.2 ms)  clicks    8  alike 0.952 at +0.28 s

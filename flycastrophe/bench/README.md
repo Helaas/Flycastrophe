@@ -35,6 +35,7 @@ predates that).
 | `device-checks/cache-check.sh` | Two runs of one game, stopped with QUIT or SIGTERM, to check the code cache's save and warm-up. |
 | `device-checks/step.sh`, `daytona-check.sh`, `drive-daytona.txt` | Step through a game's menus one button at a time with a screenshot after each (Daytona USA 2001's decals). |
 | `device-checks/vf4-check.sh` | Virtua Fighter 4 (Naomi 2) lighting check. |
+| `xylem/` | Xylem (SSH) bench scripts for speed, picture, audio, boot checks and PGO training on an MLP1; see [xylem/README.md](xylem/README.md). |
 
 The Pak Rat lifecycle script sits with its evidence:
 [evidence/phase3/20261108-pakrat-lifecycle](../evidence/phase3/20261108-pakrat-lifecycle/).
