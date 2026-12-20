@@ -1,0 +1,20 @@
+== loop-8c on base: exit=0 result=ok 
+perf    3.0 s: vblank 398.27/s 665.7% compiled 0 in 0.0 ms 
+== loop-8d on base: Trace/breakpoint trap result=died_at_start 
+[libretro ERROR] Verify Failed  : (void*)bm_GetCode(block->addr) == (void*)ngen_FailedToFindBlock
+== loop-8c-mmu on base: exit=0 result=ok 
+[libretro INFO] [SH4] Enabling Full MMU support
+perf    3.0 s: vblank 284.94/s 476.2% compiled 0 in 0.0 ms 
+== loop-8d-mmu on base: Trace/breakpoint trap result=died_at_start 
+[libretro INFO] [SH4] Enabling Full MMU support
+[libretro ERROR] Verify Failed  : (void*)bm_GetCode(block->addr) == (void*)ngen_FailedToFindBlock
+== loop-8c on new: exit=0 result=ok 
+perf    3.0 s: vblank 395.70/s 661.4% compiled 0 in 0.0 ms 
+== loop-8d on new: exit=0 result=ok 
+perf    3.0 s: vblank 395.31/s 660.7% compiled 0 in 0.0 ms 
+== loop-8c-mmu on new: exit=0 result=ok 
+[libretro INFO] [SH4] Enabling Full MMU support
+perf    3.0 s: vblank 283.05/s 473.1% compiled 0 in 0.0 ms 
+== loop-8d-mmu on new: exit=0 result=ok 
+[libretro INFO] [SH4] Enabling Full MMU support
+perf    3.0 s: vblank 284.48/s 475.5% compiled 0 in 0.0 ms 

@@ -1,0 +1,42 @@
+== base and new, paired by input hash (hashcmp.py) and in drawing order (seqcmp.py)
+capsnk: frames 3114 and 3117, 2153 different frames in both: 2153 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 3114 and 3117, aligned at +0: 3114 compared, 2055 distinct pictures, 3103 identical, 11 differ (first at 2520); inputs agree on 3103
+ct-play: frames 895 and 891, 891 different frames in both: 891 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 895 and 891, aligned at +0: 891 compared, 891 distinct pictures, 891 identical, 0 differ (first at None); inputs agree on 891
+doa2: frames 2403 and 2400, 1845 different frames in both: 1845 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 2403 and 2400, aligned at +0: 2400 compared, 1756 distinct pictures, 2400 identical, 0 differ (first at None); inputs agree on 2400
+dolphin: frames 2572 and 2566, 2402 different frames in both: 2402 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 2572 and 2566, aligned at +0: 2566 compared, 2401 distinct pictures, 2566 identical, 0 differ (first at None); inputs agree on 2566
+grandia2: frames 4975 and 4998, 800 different frames in both: 800 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 4975 and 4998, aligned at +0: 4975 compared, 606 distinct pictures, 4975 identical, 0 differ (first at None); inputs agree on 4975
+powerstone: frames 4371 and 4376, 3884 different frames in both: 3884 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 4371 and 4376, aligned at +0: 4371 compared, 3766 distinct pictures, 4371 identical, 0 differ (first at None); inputs agree on 4371
+pso2: frames 790 and 792, 790 different frames in both: 790 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 790 and 792, aligned at +0: 790 compared, 790 distinct pictures, 790 identical, 0 differ (first at None); inputs agree on 790
+sa2-play: frames 1056 and 1065, 1056 different frames in both: 1056 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 1056 and 1065, aligned at +0: 1056 compared, 1056 distinct pictures, 1056 identical, 0 differ (first at None); inputs agree on 1056
+sonicadv: frames 842 and 837, 755 different frames in both: 755 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 842 and 837, aligned at +0: 837 compared, 833 distinct pictures, 755 identical, 82 differ (first at 747); inputs agree on 755
+soulcalibur: frames 5204 and 5226, 5076 different frames in both: 5076 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 5204 and 5226, aligned at +0: 5204 compared, 4940 distinct pictures, 5204 identical, 0 differ (first at None); inputs agree on 5204
+spiderman: frames 1495 and 1505, 1495 different frames in both: 1495 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 1495 and 1505, aligned at +0: 1495 compared, 1495 distinct pictures, 1495 identical, 0 differ (first at None); inputs agree on 1495
+sr2-boot: frames 3041 and 3043, 1241 different frames in both: 1241 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 3041 and 3043, aligned at +0: 3041 compared, 1214 distinct pictures, 3041 identical, 0 differ (first at None); inputs agree on 3041
+sr2-race: frames 1381 and 1372, 1372 different frames in both: 1372 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 1381 and 1372, aligned at +0: 1372 compared, 1329 distinct pictures, 1372 identical, 0 differ (first at None); inputs agree on 1372
+vf3tb: frames 2503 and 2515, 1506 different frames in both: 1506 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 2503 and 2515, aligned at +0: 2503 compared, 1461 distinct pictures, 2502 identical, 1 differ (first at 548); inputs agree on 2502
+vf4cart: frames 2095 and 2091, 1341 different frames in both: 1341 identical, 0 differ; errors 0/0; result=ok/result=ok
+   order: frames 2095 and 2091, aligned at +0: 2091 compared, 1210 distinct pictures, 2091 identical, 0 differ (first at None); inputs agree on 2091
+
+== again, in drawing order, against the first base run
+sonicadv-base-c1: frames 842 and 846, aligned at +0: 842 compared, 838 distinct pictures, 842 identical, 0 differ (first at None); inputs agree on 842
+sonicadv-base-c2: frames 842 and 840, aligned at +0: 840 compared, 836 distinct pictures, 840 identical, 0 differ (first at None); inputs agree on 840
+sonicadv-base-c3: frames 842 and 842, aligned at +0: 842 compared, 838 distinct pictures, 842 identical, 0 differ (first at None); inputs agree on 842
+sonicadv-base-c4: frames 842 and 833, aligned at +0: 833 compared, 829 distinct pictures, 448 identical, 385 differ (first at 435); inputs agree on 448
+sonicadv-new-c1: frames 842 and 844, aligned at +0: 842 compared, 838 distinct pictures, 842 identical, 0 differ (first at None); inputs agree on 842
+sonicadv-new-c2: frames 842 and 842, aligned at +0: 842 compared, 838 distinct pictures, 842 identical, 0 differ (first at None); inputs agree on 842
+sonicadv-new-c3: frames 842 and 836, aligned at +0: 836 compared, 832 distinct pictures, 836 identical, 0 differ (first at None); inputs agree on 836
+sonicadv-new-c4: frames 842 and 837, aligned at +0: 837 compared, 833 distinct pictures, 755 identical, 82 differ (first at 747); inputs agree on 755
+capsnk-base-c1: frames 3114 and 3121, aligned at +0: 3114 compared, 2055 distinct pictures, 3051 identical, 63 differ (first at 2507); inputs agree on 3050

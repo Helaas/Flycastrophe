@@ -1,0 +1,9 @@
+== uncapped, 640x480, CPU 1416 MHz, GPU 600 MHz, 20 s a run, order base-new, new-base, ...
+ct    fpcb_base    speed  139.0% ( +0.0%) [138.3 140.0 139.9 137.8] fps   83.4 emu  62% render  95% 10.20 ms gpu 84.9% 10.19 ms/frame ( +0.0%)
+ct    fpcb_new     speed  140.3% ( +0.9%) [138.9 140.7 140.3 141.3] fps   84.1 emu  63% render  95% 10.10 ms gpu 85.6% 10.17 ms/frame ( -0.2%)
+sa2   fpcb_base    speed  184.8% ( +0.0%) [185.4 184.6 183.8 185.5] fps  110.7 emu  88% render  93%  6.99 ms gpu 93.4%  8.43 ms/frame ( +0.0%)
+sa2   fpcb_new     speed  184.3% ( -0.3%) [186.3 185.7 184.2 180.9] fps  110.4 emu  87% render  93%  7.02 ms gpu 93.2%  8.44 ms/frame ( +0.1%)
+sr2   fpcb_base    speed  168.3% ( +0.0%) [168.7 169.2 169.9 165.4] fps   77.2 emu  95% render  32%  3.16 ms gpu 39.6%  5.13 ms/frame ( +0.0%)
+sr2   fpcb_new     speed  169.1% ( +0.5%) [169.0 169.4 169.4 168.6] fps   77.6 emu  95% render  32%  3.23 ms gpu 39.7%  5.12 ms/frame ( -0.1%)
+
+== runs that throttled or left the pinned clock: 0 of 24
