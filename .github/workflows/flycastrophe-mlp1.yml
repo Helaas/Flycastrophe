@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request replaces its running build; main always finishes
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 env:
   TOOLCHAIN_IMAGE: ghcr.io/utility-muffin-research-kitchen/xylem-toolchain@sha256:060271ce8aa5d90043ed1b753da5c76e459d2fbd28628a4bfa96e0ae7eff40e7
 
@@ -21,6 +26,7 @@ jobs:
   mlp1:
     name: MLP1 libretro core
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
