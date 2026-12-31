@@ -1143,6 +1143,12 @@ static void parseRenderPass(RenderPass& pass, const RenderPass& previousPass, re
 		fix_texture_bleeding(ctx.global_param_pt, previousPass.pt_count, pass.pt_count, ctx);
 		fix_texture_bleeding(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
 	}
+	const bool regroup = config::TranslucentRegroup && !perPixel && primRestart && !config::NativeDepthInterpolation;
+	if (regroup)
+	{
+		flatToGouraud(ctx.global_param_op, previousPass.op_count, pass.op_count, ctx);
+		flatToGouraud(ctx.global_param_pt, previousPass.pt_count, pass.pt_count, ctx);
+	}
 	if (primRestart)
 	{
 		makePrimRestartIndex(ctx.global_param_op, previousPass.op_count, pass.op_count, true, ctx);
@@ -1154,20 +1160,21 @@ static void parseRenderPass(RenderPass& pass, const RenderPass& previousPass, re
 		makeIndex(ctx.global_param_pt, previousPass.pt_count, pass.pt_count, true, ctx);
 	}
 	pass.sorted_tr_count = previousPass.sorted_tr_count;
-	if (pass.autosort && !perPixel)
-	{
-		if (config::PerStripSorting)
-			sortPolyParams(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
-		else
-			sortTriangles(ctx, pass, previousPass);
-	}
+	// after the strips are sorted: placeLargestPlane looks at the vertices, and can't take the infinite ones
+	const bool sortStrips = pass.autosort && !perPixel && config::PerStripSorting;
+	if (sortStrips)
+		sortPolyParams(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
+	if (regroup)
+		flatToGouraud(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
+	if (pass.autosort && !perPixel && !sortStrips)
+		sortTriangles(ctx, pass, previousPass);
 	// sortTriangles already created the index
 	if (!pass.autosort || perPixel || config::PerStripSorting)
 	{
 		// Flycastrophe: translucent polygons that share no pixel grouped by state, then merged along the groups (exact;
 		// with primitive restart only, which GLES 3 has). Exactness assumes a polygon draws inside the screen box of its
 		// vertices, which fails when Native Depth Interpolation is on, so it stays off then
-		const u8 *joins = config::TranslucentRegroup && !perPixel && primRestart && !config::NativeDepthInterpolation
+		const u8 *joins = regroup
 				? regroupTranslucent(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, mergeTranslucent, ctx) : nullptr;
 		if (primRestart)
 			makePrimRestartIndex(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, mergeTranslucent, ctx, joins);
