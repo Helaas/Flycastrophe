@@ -209,6 +209,17 @@ void TextureCacheData::dropPendingMips()
 	TexCache.removePendingMips(this);
 }
 
+// Delete() returns false for a texture whose custom image is still loading, and keeps its smaller levels, but
+// the cache frees it all the same
+void GlTextureCache::Clear()
+{
+	std::deque<TextureCacheData *> queue;
+	std::swap(queue, mipQueue);
+	for (TextureCacheData *texture : queue)
+		texture->dropPendingMips();
+	BaseTextureCache::Clear();
+}
+
 void GlTextureCache::uploadPendingMips()
 {
 	// More time a frame while the queue is long, as after loading a state: until its smaller levels are up a texture is

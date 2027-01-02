@@ -525,6 +525,7 @@ public:
 		}
 		CollectCleanup();
 	}
+	void Clear();
 	void DeleteLater(GLuint texId) { texturesToDelete.push_back(texId); }
 	void uploadPendingMips();
 	void addPendingMips(TextureCacheData *texture) { mipQueue.push_back(texture); }
