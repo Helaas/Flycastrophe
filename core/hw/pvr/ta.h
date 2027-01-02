@@ -17,7 +17,8 @@ void ta_vtx_data(const SQBuffer *data, u32 size);
 
 // Deadcast: without fetchTextures, ta_fetch_textures() then fetches them (it may need the renderer's
 // thread, which the parsing does not)
-void ta_parse(TA_context *ctx, bool primRestart, bool fetchTextures = true);
+// Flycastrophe: flatAsSmooth draws flat-shaded polygons as smooth ones (flatToGouraud), for GPUs where that is faster
+void ta_parse(TA_context *ctx, bool primRestart, bool fetchTextures = true, bool flatAsSmooth = false);
 void ta_fetch_textures(TA_context *ctx);
 
 class TaTypeLut

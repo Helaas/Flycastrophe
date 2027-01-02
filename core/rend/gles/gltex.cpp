@@ -236,7 +236,7 @@ void TextureCacheData::setUploadToGPUFlavor()
 	// OpenGL 4.2 or GLES 3.0 min
 	if (gl.gl_major > 4 || (gl.gl_major == 4 && gl.gl_minor >= 2)
 			|| (gl.is_gles && gl.gl_major >= 3))
-		uploadToGpu = gl.powervr && gl.is_gles ? &TextureCacheData::UploadToGPUPowerVR : &TextureCacheData::UploadToGPUGl4;
+		uploadToGpu = gl.powervr ? &TextureCacheData::UploadToGPUPowerVR : &TextureCacheData::UploadToGPUGl4;
 #endif
 }
 
