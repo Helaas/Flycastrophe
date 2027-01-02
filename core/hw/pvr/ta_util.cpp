@@ -750,9 +750,8 @@ void makePrimRestartIndex(std::vector<PolyParam>& polys, int first, int end, boo
 							if (last_good_vtx >= 0)
 								// reset the strip
 								ctx.idx.push_back(~0);
-							if (odd != turned && poly->isp.CullMode >= 2)
-								// repeat next vertex to get culling right
-								dupe_next_vtx = true;
+							// repeat next vertex to get culling right
+							dupe_next_vtx = odd != turned && poly->isp.CullMode >= 2;
 						}
 						break;
 					}
