@@ -18,6 +18,7 @@
  */
 #include "ta_ctx.h"
 #include "pvr_mem.h"
+#include <limits>
 #include <algorithm>
 #include <cmath>
 #include <glm/glm.hpp>
@@ -633,6 +634,69 @@ const u8 *regroupTranslucent(std::vector<PolyParam>& polys, int first, int end, 
 	return regroupJoins.data();
 }
 
+// Flycastrophe: flat-shaded polygons made into smoothly shaded ones that look the same, so they take their
+// neighbours' program (a change of program is half the cost of a draw on PowerVR) and can be merged with them.
+// With one colour at all its vertices a polygon only needs the flag. Otherwise each triangle of the strip gets
+// vertices of its own, all with the colour of its last one, and an infinite vertex ends it (the index builder
+// starts a new strip there). Every triangle starts at an even place, so the odd ones are turned to keep their side.
+// The shaders multiply and divide smooth colours by z, so a polygon with a vertex at z <= 0 (or NaN) stays flat.
+void flatToGouraud(std::vector<PolyParam>& polys, int first, int end, rend_context& ctx)
+{
+	const auto sameColors = [](const Vertex& a, const Vertex& b) {
+		return !memcmp(a.col, b.col, sizeof(a.col)) && !memcmp(a.spc, b.spc, sizeof(a.spc));
+	};
+	for (int i = first; i < end; i++)
+	{
+		PolyParam& pp = polys[i];
+		if (pp.pcw.Gouraud || pp.isNaomi2() || pp.count < 3)
+			continue;
+		bool same = true;
+		bool infinite = false;
+		bool badDepth = false;
+		for (u32 v = pp.first; v < pp.first + pp.count; v++)
+		{
+			same = same && sameColors(ctx.verts[v], ctx.verts[pp.first]);
+			if (is_vertex_inf(ctx.verts[v]))
+				infinite = true;
+			else
+				badDepth = badDepth || !(ctx.verts[v].z > 0.f);
+		}
+		if (badDepth)
+			continue;
+		if (!same)
+		{
+			if (infinite)
+				continue;
+			const u32 newFirst = ctx.verts.size();
+			const u32 triangles = pp.count - 2;
+			ctx.verts.resize(newFirst + triangles * 4 - 1);
+			const Vertex *in = &ctx.verts[pp.first];
+			Vertex *out = &ctx.verts[newFirst];
+			for (u32 t = 0; t < triangles; t++, in++)
+			{
+				const Vertex& last = in[2];
+				*out++ = in[t & 1];
+				*out++ = in[~t & 1];
+				*out++ = last;
+				for (Vertex *v = out - 3; v < out - 1; v++)
+				{
+					memcpy(v->col, last.col, sizeof(last.col));
+					memcpy(v->spc, last.spc, sizeof(last.spc));
+				}
+				if (t + 1 < triangles)
+				{
+					*out = last;
+					out->x = out->y = out->z = std::numeric_limits<float>::infinity();
+					out++;
+				}
+			}
+			pp.first = newFirst;
+			pp.count = triangles * 4 - 1;
+		}
+		pp.pcw.Gouraud = 1;
+	}
+}
+
 //
 // Create the vertex index, eliminating invalid vertices and merging strips when possible.
 // Use primitive restart when merging strips.
@@ -647,13 +711,16 @@ void makePrimRestartIndex(std::vector<PolyParam>& polys, int first, int end, boo
 	{
 		int first_index;
 		bool dupe_next_vtx = false;
+		bool turned = false;
 		// Flycastrophe: with joins (regroupTranslucent), merged where it says, not by adjacency
 		if (last_poly != nullptr
 				&& last_poly->count != 0
 				&& (joins != nullptr ? joins[poly - &polys[first]] != 0 : merge && poly->equivalentIgnoreCullingDirection(*last_poly)))
 		{
 			ctx.idx.push_back(~0);
-			dupe_next_vtx = poly->isp.CullMode >= 2 && poly->isp.CullMode != last_poly->isp.CullMode;
+			// culled the other way: every strip of the polygon has to be turned, those after an infinite vertex too
+			turned = poly->isp.CullMode >= 2 && poly->isp.CullMode != last_poly->isp.CullMode;
+			dupe_next_vtx = turned;
 			first_index = last_poly->first;
 		}
 		else
@@ -683,9 +750,8 @@ void makePrimRestartIndex(std::vector<PolyParam>& polys, int first, int end, boo
 							if (last_good_vtx >= 0)
 								// reset the strip
 								ctx.idx.push_back(~0);
-							if (odd && poly->isp.CullMode >= 2)
-								// repeat next vertex to get culling right
-								dupe_next_vtx = true;
+							// repeat next vertex to get culling right
+							dupe_next_vtx = odd != turned && poly->isp.CullMode >= 2;
 						}
 						break;
 					}

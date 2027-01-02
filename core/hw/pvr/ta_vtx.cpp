@@ -1130,7 +1130,7 @@ private:
 static void getRegionTileClipping(u32& xmin, u32& xmax, u32& ymin, u32& ymax);
 static void getRegionSettings(int passNumber, RenderPass& pass);
 
-static void parseRenderPass(RenderPass& pass, const RenderPass& previousPass, rend_context& ctx, bool primRestart)
+static void parseRenderPass(RenderPass& pass, const RenderPass& previousPass, rend_context& ctx, bool primRestart, bool flatAsSmooth)
 {
 	const bool perPixel = config::RendererType == RenderType::OpenGL_OIT
 			|| config::RendererType == RenderType::DirectX11_OIT
@@ -1143,6 +1143,12 @@ static void parseRenderPass(RenderPass& pass, const RenderPass& previousPass, re
 		fix_texture_bleeding(ctx.global_param_pt, previousPass.pt_count, pass.pt_count, ctx);
 		fix_texture_bleeding(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
 	}
+	flatAsSmooth = flatAsSmooth && !perPixel && primRestart && !config::NativeDepthInterpolation;
+	if (flatAsSmooth)
+	{
+		flatToGouraud(ctx.global_param_op, previousPass.op_count, pass.op_count, ctx);
+		flatToGouraud(ctx.global_param_pt, previousPass.pt_count, pass.pt_count, ctx);
+	}
 	if (primRestart)
 	{
 		makePrimRestartIndex(ctx.global_param_op, previousPass.op_count, pass.op_count, true, ctx);
@@ -1154,13 +1160,14 @@ static void parseRenderPass(RenderPass& pass, const RenderPass& previousPass, re
 		makeIndex(ctx.global_param_pt, previousPass.pt_count, pass.pt_count, true, ctx);
 	}
 	pass.sorted_tr_count = previousPass.sorted_tr_count;
-	if (pass.autosort && !perPixel)
-	{
-		if (config::PerStripSorting)
-			sortPolyParams(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
-		else
-			sortTriangles(ctx, pass, previousPass);
-	}
+	// after the strips are sorted: placeLargestPlane looks at the vertices, and can't take the infinite ones
+	const bool sortStrips = pass.autosort && !perPixel && config::PerStripSorting;
+	if (sortStrips)
+		sortPolyParams(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
+	if (flatAsSmooth)
+		flatToGouraud(ctx.global_param_tr, previousPass.tr_count, pass.tr_count, ctx);
+	if (pass.autosort && !perPixel && !sortStrips)
+		sortTriangles(ctx, pass, previousPass);
 	// sortTriangles already created the index
 	if (!pass.autosort || perPixel || config::PerStripSorting)
 	{
@@ -1187,7 +1194,7 @@ void setTileClipping(rend_context& ctx)
 	ctx.tileClip.size.y = ymax - ctx.tileClip.origin.y;
 }
 
-static void ta_parse_vdrc(TA_context* ctx, bool primRestart)
+static void ta_parse_vdrc(TA_context* ctx, bool primRestart, bool flatAsSmooth)
 {
 	verify(vd_ctx == nullptr);
 	vd_ctx = ctx;
@@ -1239,7 +1246,7 @@ static void ta_parse_vdrc(TA_context* ctx, bool primRestart)
 			render_pass.mvo_count = vd_rc.global_param_mvo.size();
 			render_pass.mvo_tr_count = vd_rc.global_param_mvo_tr.size();
 
-			parseRenderPass(render_pass, previousPass, vd_rc, primRestart);
+			parseRenderPass(render_pass, previousPass, vd_rc, primRestart, flatAsSmooth);
 			previousPass = render_pass;
 		}
 		childCtx = childCtx->nextContext;
@@ -1249,7 +1256,7 @@ static void ta_parse_vdrc(TA_context* ctx, bool primRestart)
 	vd_ctx = nullptr;
 }
 
-static void ta_parse_naomi2(TA_context* ctx, bool primRestart)
+static void ta_parse_naomi2(TA_context* ctx, bool primRestart, bool flatAsSmooth)
 {
 	for (PolyParam& pp : ctx->rend.global_param_op)
 	{
@@ -1278,7 +1285,7 @@ static void ta_parse_naomi2(TA_context* ctx, bool primRestart)
 
 	for (RenderPass& pass : ctx->rend.render_passes)
 	{
-		parseRenderPass(pass, previousPass, ctx->rend, primRestart);
+		parseRenderPass(pass, previousPass, ctx->rend, primRestart, flatAsSmooth);
 		// Disable blending for opaque polys of the first pass
 		if (&pass == &ctx->rend.render_passes[0])
 		{
@@ -1291,15 +1298,15 @@ static void ta_parse_naomi2(TA_context* ctx, bool primRestart)
 	}
 }
 
-void ta_parse(TA_context *ctx, bool primRestart, bool fetchTextures)
+void ta_parse(TA_context *ctx, bool primRestart, bool fetchTextures, bool flatAsSmooth)
 {
 	if (settings.platform.isNaomi2())
-		ta_parse_naomi2(ctx, primRestart);
+		ta_parse_naomi2(ctx, primRestart, flatAsSmooth);
 	else
 	{
 		BaseTAParser::fetchTextures = fetchTextures;
 		try {
-			ta_parse_vdrc(ctx, primRestart);
+			ta_parse_vdrc(ctx, primRestart, flatAsSmooth);
 		} catch (...) {
 			BaseTAParser::fetchTextures = true;
 			throw;

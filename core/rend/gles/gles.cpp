@@ -609,6 +609,7 @@ void findGLVersion()
 	gl.mesa_nouveau = !stricmp(vendor, "nouveau")
 			|| (!stricmp(vendor, "Mesa") && !strncmp(renderer, "NV", 2));
 	gl.mali = !stricmp(vendor, "arm");
+	gl.powervr = gl.is_gles && !strncmp(vendor, "Imagination", 11);
 	NOTICE_LOG(RENDERER, "OpenGL%s version %d.%d", gl.is_gles ? " ES" : "", gl.gl_major, gl.gl_minor);
 	NOTICE_LOG(RENDERER, "Vendor '%s' Renderer '%s' Version '%s'", vendor, renderer, glGetString(GL_VERSION));
 	while (glGetError() != GL_NO_ERROR)
@@ -1113,12 +1114,13 @@ void OpenGLRenderer::Process(TA_context* ctx)
 		// Deadcast: parsed on the parse thread already; the textures need this thread's GL context
 		ta_fetch_textures(ctx);
 	else
-		ta_parse(ctx, gl.prim_restart_fixed_supported || gl.prim_restart_supported);
+		ta_parse(ctx, gl.prim_restart_fixed_supported || gl.prim_restart_supported, true, gl.powervr);
+	TexCache.uploadPendingMips();
 }
 
 void OpenGLRenderer::Parse(TA_context* ctx)
 {
-	ta_parse(ctx, gl.prim_restart_fixed_supported || gl.prim_restart_supported, false);
+	ta_parse(ctx, gl.prim_restart_fixed_supported || gl.prim_restart_supported, false, gl.powervr);
 }
 
 static void upload_vertex_indices()
@@ -1495,6 +1497,8 @@ void OpenGLRenderer::initVideoRoutingFrameBuffer()
 void OpenGLRenderer::Term()
 {
 	TexCache.Clear();
+	// and those put off for later: their names mean nothing, or something else, in the next context
+	TexCache.Cleanup();
 	gles_term();
 }
 

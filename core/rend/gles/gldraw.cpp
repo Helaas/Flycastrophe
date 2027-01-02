@@ -211,7 +211,7 @@ void SetGPState(const PolyParam* gp,u32 cflip=0)
 		else
 			nearest_filter = false;
 
-		bool mipmapped = texture->IsMipmapped();
+		bool mipmapped = texture->IsMipmapped() && !texture->mipsPending();
 
 		//set texture filter mode
 		if (nearest_filter)

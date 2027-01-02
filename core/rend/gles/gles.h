@@ -11,6 +11,10 @@
 #include "ui/imgui_driver.h"
 #endif
 
+#include <vector>
+#include <memory>
+#include <deque>
+#include <algorithm>
 #include <unordered_map>
 #include <glm/glm.hpp>
 
@@ -325,6 +329,7 @@ struct gl_ctx
 	float max_anisotropy;
 	bool mesa_nouveau;
 	bool mali;
+	bool powervr;
 	bool border_clamp_supported;
 	bool prim_restart_supported;
 	bool prim_restart_fixed_supported;
@@ -472,6 +477,7 @@ public:
 	TextureCacheData(TextureCacheData&& other) : BaseTextureCacheData(std::move(other)) {
 		std::swap(texID, other.texID);
 		std::swap(storage, other.storage);
+		std::swap(pendingMips, other.pendingMips);
 	}
 
 	GLuint texID = 0;   //gl texture
@@ -483,11 +489,28 @@ public:
 
 	static void setUploadToGPUFlavor();
 
+	// PowerVR: only the full-size level is in texID yet, so it can't be drawn with a mipmap filter
+	bool mipsPending() const { return pendingMips != nullptr; }
+	// Uploads the next of the smaller levels; the last one puts the whole texture in texID. True when done.
+	bool uploadNextMip();
+	void dropPendingMips();
+
 private:
 	void UploadToGPUGl2(int width, int height, const u8 *temp_tex_buffer, bool mipmapped, bool mipmapsIncluded);
 	void UploadToGPUGl4(int width, int height, const u8 *temp_tex_buffer, bool mipmapped, bool mipmapsIncluded);
 
+	void UploadToGPUPowerVR(int width, int height, const u8 *temp_tex_buffer, bool mipmapped, bool mipmapsIncluded);
+
 	static void (TextureCacheData::*uploadToGpu)(int, int, const u8 *, bool, bool);
+
+	struct PendingMips
+	{
+		GLuint texID;
+		int levels;
+		int next;				// counted from the 1x1 level, as in data
+		std::vector<u8> data;
+	};
+	std::unique_ptr<PendingMips> pendingMips;
 };
 
 class GlTextureCache final : public BaseTextureCache<TextureCacheData>
@@ -502,10 +525,17 @@ public:
 		}
 		CollectCleanup();
 	}
+	void Clear();
 	void DeleteLater(GLuint texId) { texturesToDelete.push_back(texId); }
+	void uploadPendingMips();
+	void addPendingMips(TextureCacheData *texture) { mipQueue.push_back(texture); }
+	void removePendingMips(TextureCacheData *texture) {
+		mipQueue.erase(std::remove(mipQueue.begin(), mipQueue.end(), texture), mipQueue.end());
+	}
 
 private:
 	std::vector<GLuint> texturesToDelete;
+	std::deque<TextureCacheData *> mipQueue;
 };
 extern GlTextureCache TexCache;
 
