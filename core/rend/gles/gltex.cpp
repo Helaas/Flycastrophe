@@ -166,6 +166,8 @@ void TextureCacheData::UploadToGPUPowerVR(int width, int height, const u8 *temp_
 	storage = {};
 	glcache.BindTexture(GL_TEXTURE_2D, texID);
 	glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, comps, gltype, level0);
+	// its only level: with Mipmapping turned on later it gets a mipmap filter, and would be drawn black otherwise
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
 }
 
 bool TextureCacheData::uploadNextMip()
