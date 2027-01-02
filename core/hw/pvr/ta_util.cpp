@@ -639,6 +639,7 @@ const u8 *regroupTranslucent(std::vector<PolyParam>& polys, int first, int end, 
 // With one colour at all its vertices a polygon only needs the flag. Otherwise each triangle of the strip gets
 // vertices of its own, all with the colour of its last one, and an infinite vertex ends it (the index builder
 // starts a new strip there). Every triangle starts at an even place, so the odd ones are turned to keep their side.
+// The shaders multiply and divide smooth colours by z, so a polygon with a vertex at z <= 0 (or NaN) stays flat.
 void flatToGouraud(std::vector<PolyParam>& polys, int first, int end, rend_context& ctx)
 {
 	const auto sameColors = [](const Vertex& a, const Vertex& b) {
@@ -651,11 +652,17 @@ void flatToGouraud(std::vector<PolyParam>& polys, int first, int end, rend_conte
 			continue;
 		bool same = true;
 		bool infinite = false;
+		bool badDepth = false;
 		for (u32 v = pp.first; v < pp.first + pp.count; v++)
 		{
 			same = same && sameColors(ctx.verts[v], ctx.verts[pp.first]);
-			infinite = infinite || is_vertex_inf(ctx.verts[v]);
+			if (is_vertex_inf(ctx.verts[v]))
+				infinite = true;
+			else
+				badDepth = badDepth || !(ctx.verts[v].z > 0.f);
 		}
+		if (badDepth)
+			continue;
 		if (!same)
 		{
 			if (infinite)
